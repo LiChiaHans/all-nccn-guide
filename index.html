@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>急性淋巴芽球白血病 (ALL) — NCCN v3.2026 臨床速查手冊</title>
+  <style>
+    :root {
+      --bg: #f1f5fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d8e2f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --accent: #0891b2;
+      --danger-bg: #fef2f2;
+      --danger-border: #ef4444;
+      --danger-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+      --warn-text: #92400e;
+      --ok-bg: #f0fdf4;
+      --ok-border: #22c55e;
+      --ok-text: #166534;
+      --info-bg: #eff6ff;
+      --info-border: #3b82f6;
+      --info-text: #1e40af;
+      --purple-bg: #f5f3ff;
+      --purple-border: #8b5cf6;
+      --purple-text: #5b21b6;
+      --badge-bg: #e2e8f0;
+      --badge-text: #334155;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+      --sidebar-w: 295px;
+      --topbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #293548;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #60a5fa;
+      --primary-light: #172554;
+      --accent: #38bdf8;
+      --danger-bg: #2c1215;
+      --danger-border: #f87171;
+      --danger-text: #fca5a5;
+      --warn-bg: #2b200a;
+      --warn-border: #fbbf24;
+      --warn-text: #fde68a;
+      --ok-bg: #0b2619;
+      --ok-border: #4ade80;
+      --ok-text: #86efac;
+      --info-bg: #0f213d;
+      --info-border: #60a5fa;
+      --info-text: #93c5fd;
+      --purple-bg: #211638;
+      --purple-border: #a78bfa;
+      --purple-text: #ddd6fe;
+      --badge-bg: #1e293b;
+      --badge-text: #cbd5e1;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 18px;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .brand .ver {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .portal-link {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+      font-weight: 500;
+    }
+    .portal-link:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .who-top-link {
+      font-size: 12.5px;
+      color: var(--primary);
+      text-decoration: none;
+      border: 1px solid var(--primary);
+      background: var(--primary-light);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all .15s;
+      font-weight: 600;
+    }
+    .who-top-link:hover { opacity: 0.88; }
+    .search-wrap {
+      flex: 1;
+      max-width: 380px;
+      margin-left: auto;
+      position: relative;
+    }
+    .search-input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      font-size: 15px;
+    }
+    .search-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .theme-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      white-space: nowrap;
+      transition: all .15s;
+    }
+    .theme-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 12px 36px;
+      z-index: 90;
+      transition: transform .25s ease;
+    }
+    .sidebar-home-btn {
+      display: none;
+      width: 100%;
+      text-align: center;
+      margin-bottom: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 13.5px;
+      text-decoration: none;
+      border: 1px solid var(--primary);
+    }
+    .nav-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 14px 10px 6px;
+    }
+    .nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover, .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .nav-code {
+      font-size: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 1px 6px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Main */
+    .main {
+      margin-left: var(--sidebar-w);
+      margin-top: var(--topbar-h);
+      padding: 26px 30px 80px;
+      max-width: 1180px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0e7490 100%);
+      color: #ffffff;
+      padding: 26px 28px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; }
+    .hero p { margin: 0; opacity: 0.94; font-size: 14px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .hero-pill {
+      background: rgba(255,255,255,0.18);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hero-pill.link-pill {
+      background: rgba(255,255,255,0.28);
+      border: 1px solid rgba(255,255,255,0.45);
+      font-weight: 600;
+    }
+    .hero-pill.link-pill:hover { background: rgba(255,255,255,0.38); }
+
+    /* Quick Jump Chips */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .15s;
+    }
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* WHO 5th inline link pill */
+    .who-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all .15s;
+      white-space: nowrap;
+    }
+    .who-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .who-pill:hover { color: #0b1120; }
+
+    /* Sections */
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: calc(var(--topbar-h) + 16px);
+    }
+    .sec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .sec-tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .code-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 20px 0 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h4 {
+      font-size: 14.5px;
+      margin: 14px 0 6px;
+      color: var(--primary);
+    }
+    p { margin: 8px 0; }
+    ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+    li { margin-bottom: 5px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    /* Callouts */
+    .callout {
+      border-left: 4px solid var(--info-border);
+      background: var(--info-bg);
+      color: var(--info-text);
+      padding: 12px 15px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    .callout.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+    .callout.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .callout.ok {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .callout.purple {
+      border-color: var(--purple-border);
+      background: var(--purple-bg);
+      color: var(--purple-text);
+    }
+    .callout strong { font-weight: 700; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      vertical-align: middle;
+      margin-left: 4px;
+    }
+    .b-cat1 { background: #dcfce7; color: #166534; }
+    .b-cat2b { background: #fef3c7; color: #92400e; }
+    .b-pref { background: #dbeafe; color: #1e40af; }
+    .b-new { background: #f3e8ff; color: #6b21a8; }
+    .b-warn { background: #fee2e2; color: #991b1b; }
+    [data-theme="dark"] .b-cat1 { background: #14532d; color: #86efac; }
+    [data-theme="dark"] .b-cat2b { background: #78350f; color: #fde68a; }
+    [data-theme="dark"] .b-pref { background: #1e3a8a; color: #93c5fd; }
+    [data-theme="dark"] .b-new { background: #4c1d95; color: #ddd6fe; }
+    [data-theme="dark"] .b-warn { background: #7f1d1d; color: #fca5a5; }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 12px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 12px 0;
+    }
+    .box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .box h4 { margin-top: 0; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-alt); }
+    tr.row-resist { background: var(--danger-bg) !important; }
+    tr.row-sens { background: var(--ok-bg) !important; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    [data-theme="dark"] .tab-btn.active { color: #0b1120; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Flow steps */
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .flow-step {
+      flex: 1 1 200px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+    }
+    .flow-step .step-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Interactive Tools */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .calc-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .calc-field select, .calc-field input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .mut-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+    .mut-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .mut-pill:hover, .mut-pill.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .mut-pill.active { color: #0b1120; }
+
+    /* WHO Cards Grid */
+    .who-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .who-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all .15s;
+    }
+    .who-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+    .who-card .wc-title { font-weight: 700; font-size: 14px; color: var(--primary); }
+    .who-card .wc-sub { font-size: 12.5px; color: var(--text-muted); }
+
+    mark.hl {
+      background: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* Back to top */
+    #topBtn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+      box-shadow: var(--shadow);
+      z-index: 95;
+    }
+    [data-theme="dark"] #topBtn { color: #0b1120; }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 1024px) {
+      .who-top-link { display: none; }
+    }
+    @media (max-width: 960px) {
+      .menu-btn { display: inline-block; }
+      .portal-link { display: none; }
+      .sidebar-home-btn { display: block; }
+      .sidebar {
+        transform: translateX(-100%);
+        box-shadow: var(--shadow);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main {
+        margin-left: 0;
+        padding: 20px 16px 70px;
+      }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="開啟目錄">☰</button>
+    <div class="brand">
+      <span>🩸 急性淋巴芽球白血病 (ALL)</span>
+      <span class="ver">NCCN v3.2026</span>
+    </div>
+    <a class="portal-link" href="https://lichiahans.github.io/hematology-portal/" title="回到血液科臨床資源入口網首頁">🏠 回到首頁</a>
+    <a class="who-top-link" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener" title="開啟 WHO 第 5 版前驅 B/T 淋巴芽球腫瘤分類">🌳 WHO 5th B/T-ALL</a>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" class="search-input" placeholder="全文搜尋：Ph+、ECOG 1910、Blinatumomab、T315I、ETP、SOS..." aria-label="搜尋指引內容" />
+      <button class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+    </div>
+    <span class="search-count" id="searchCount"></span>
+    <button class="theme-btn" id="themeBtn" title="切換淺色／深色模式">🌙 深色</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar" aria-label="章節快速導覽">
+    <a class="sidebar-home-btn" href="https://lichiahans.github.io/hematology-portal/">🏠 回到首頁（血液科入口網）</a>
+    <a class="sidebar-home-btn" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener">🌳 WHO 5th B/T-ALL 分類 ↗</a>
+
+    <div class="nav-group-title">更新、診斷與風險分層</div>
+    <a class="nav-link" href="#updates"><span>🆕 v1–v3.2026 改版重點</span><span class="nav-code">UPDATES</span></a>
+    <a class="nav-link" href="#diagnosis"><span>🔬 診斷、分型與初始評估</span><span class="nav-code">ALL-1/3</span></a>
+    <a class="nav-link" href="#risk"><span>🧬 風險分層與互動評估器</span><span class="nav-code">ALL-2</span></a>
+
+    <div class="nav-group-title">一線治療流程與方案</div>
+    <a class="nav-link" href="#ph-pos"><span>⚡ Ph+ B-ALL 與 TKI 突變</span><span class="nav-code">ALL-4/D</span></a>
+    <a class="nav-link" href="#ph-neg"><span>💊 Ph− B-ALL 治療方案</span><span class="nav-code">ALL-5/D</span></a>
+    <a class="nav-link" href="#t-all"><span>🛡️ T-ALL 治療方案</span><span class="nav-code">ALL-6/D</span></a>
+
+    <div class="nav-group-title">復發難治、MRD 與移植</div>
+    <a class="nav-link" href="#rr"><span>🔄 復發／難治型 (R/R)</span><span class="nav-code">ALL-8/D</span></a>
+    <a class="nav-link" href="#mrd-hct"><span>🎯 MRD 評估與異體 HCT</span><span class="nav-code">ALL-F/G</span></a>
+
+    <div class="nav-group-title">髓外侵犯、療效與支持照護</div>
+    <a class="nav-link" href="#extramed-resp"><span>🧠 CNS／睪丸、療效與追蹤</span><span class="nav-code">ALL-B/E/7</span></a>
+    <a class="nav-link" href="#supportive"><span>🩺 支持照護、免疫與天門冬胺酸酶</span><span class="nav-code">ALL-C</span></a>
+    <a class="nav-link" href="#familial-who"><span>🌳 家族遺傳、WHO 5th 與縮寫</span><span class="nav-code">ALL-A/WHO5</span></a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main" id="contentRoot">
+    <!-- Hero -->
+    <div class="hero">
+      <h1>急性淋巴芽球白血病 (ALL) 臨床速查手冊</h1>
+      <p>依據 NCCN Clinical Practice Guidelines in Oncology: Acute Lymphoblastic Leukemia (Version 3.2026 — September 17, 2026) 完整繁體中文整理與翻譯，涵蓋 AYA 與成人 Ph+ B-ALL、Ph− B-ALL、T-ALL 一線／R/R 治療、ECOG 1910 免疫鞏固、BCR::ABL1 抗藥突變、MRD、異體移植原則 (ALL-G) 與毒性管理。</p>
+      <div class="hero-meta">
+        <span class="hero-pill">📅 NCCN v3.2026 (2026/09/17)</span>
+        <span class="hero-pill">🧬 風險分層 &amp; CR1 移植評估器</span>
+        <span class="hero-pill">⚡ ABL1 突變 TKI 速查</span>
+        <span class="hero-pill">🧠 Traumatic LP 計算機</span>
+        <span class="hero-pill">⌨️ 按 / 快速全文檢索</span>
+        <a class="hero-pill link-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener">🌳 WHO 5th B-ALL ↗</a>
+        <a class="hero-pill link-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch5-pre" target="_blank" rel="noopener">🌳 WHO 5th T-ALL / ETP ↗</a>
+      </div>
+    </div>
+
+    <!-- Quick Jump Chips -->
+    <div class="quick-bar">
+      <a class="chip" href="#updates">🆕 v3.2026 更新</a>
+      <a class="chip" href="#diagnosis">🔬 診斷與 Workup</a>
+      <a class="chip" href="#risk">🧬 B-ALL 風險分層</a>
+      <a class="chip" href="#ph-pos">⚡ Ph+ B-ALL &amp; TKI 突變</a>
+      <a class="chip" href="#ph-neg">💊 Ph− B-ALL (ECOG 1910)</a>
+      <a class="chip" href="#t-all">🛡️ T-ALL &amp; Nelarabine</a>
+      <a class="chip" href="#rr">🔄 R/R 治療 (CAR-T / InO / Blina)</a>
+      <a class="chip" href="#mrd-hct">🎯 MRD &amp; 異體 HCT (ALL-G)</a>
+      <a class="chip" href="#extramed-resp">🧠 CNS-1/2/3 &amp; 療效標準</a>
+      <a class="chip" href="#supportive">🩺 免疫毒性 &amp; Asparaginase</a>
+      <a class="chip" href="#familial-who">🌳 遺傳易感 &amp; WHO 5th</a>
+    </div>
+
+    <!-- 1. UPDATES -->
+    <section class="card" id="updates">
+      <div class="sec-header">
+        <h2>🆕 NCCN Version 1.2026 – 3.2026 改版更新重點</h2>
+        <div class="sec-tags">
+          <span class="code-tag">UPDATES</span>
+          <span class="badge b-new">2026/09/17 最新版</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>📌 Version 3.2026（2026/09/17）</h4>
+          <ul>
+            <li><strong>T-ALL 一線新增 <code>HyperCVAD + venetoclax</code></strong>（AYA 與 &lt;65 歲無重大共病）：完整納入誘導、鞏固（交替 <code>nelarabine</code>、<code>pegaspargase</code> 與 HD-MTX/Ara-C + venetoclax）及維持治療（POMP 交替強化療程）。</li>
+            <li><strong>Ph+ B-ALL ≥65 歲／共病鞏固</strong>：<code>Mini-hyperCVD</code> 鞏固成分修訂為 <strong>Blinatumomab</strong>（而非原化療成分）。</li>
+            <li><strong>Ph− B-ALL ≥65 歲／共病與 R/R</strong>：<code>Inotuzumab ozogamicin + mini-hyperCVD</code> 明確標註交替 Ara-C/MTX/InO，鞏固含序貫 <strong>blinatumomab</strong>，CD20+ 加 <strong>rituximab</strong>。</li>
+          </ul>
+          <h4>📌 Version 2.2026</h4>
+          <ul>
+            <li><strong>新增 <code>Asciminib ± another TKI</code></strong>：於一線 Ph+ B-ALL 列為 <span class="badge b-cat2b">Cat 2B</span> Useful in Certain Circumstances（對多種其他 TKI 不耐受或禁忌者）；於 R/R Ph+ B-ALL 列為 Other Recommended（可單用或與其他 TKI 如 dasatinib 併用）。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>📌 Version 1.2026 重大改版</h4>
+          <ul>
+            <li><strong>全新專章 <code>ALL-G</code></strong>：<strong>Principles of Allogeneic HCT</strong>（明確訂定 Ph− B-ALL、Ph+ B-ALL 與 T-ALL 於 CR1 之異體移植適應症）。</li>
+            <li><strong>Ph− B-ALL 鞏固典範轉移 (ECOG 1910)</strong>：無論 MRD+ 或 MRD−，<strong><code>Blinatumomab (Preferred) + 續用多藥化療</code></strong>均為首選鞏固策略；ECOG 1910 研究年齡為 30–70 歲。</li>
+            <li><strong>Ph+ B-ALL 重大更新</strong>：<code>Blinatumomab + TKI</code> 於 MRD+ 為首選，MRD− 亦應考量；新增 <code>Dose-adjusted EPOCH</code> 與 <code>PhALLCON</code> 至 ≥65 歲中強度療程；增訂 <code>TKI Principles (ALL-D 1)</code> 與 <code>Mutation Profile Principles (ALL-D 2)</code>。</li>
+            <li><strong>T-ALL 高風險與 Nelarabine</strong>：高風險特徵明確定義為 <strong>ETP 表型、<code>RAS/PTEN</code> 突變及／或 <code>NOTCH1/FBXW7</code> wild-type</strong>；<code>Nelarabine</code> 建議加入鞏固（≤30 歲高 CNS 復發風險者特別受惠）。</li>
+            <li><strong>MRD 與支持照護升級</strong>：MRD 檢體首選骨髓第一管小量 (≤3 mL)，FDA 核准 NGS 可用周邊血補充；新增「<strong>異體 HCT 前</strong>」為標準 MRD 檢測時機。<strong>唐氏症</strong>接受 blinatumomab 須考慮抗癲癇預防；<code>ERW-rywn</code> IM 新劑量（週一/三 25 mg/m²、週五 50 mg/m² × 2 週）；<strong>≤21 歲</strong>以 <code>Cal-PEG</code> 取代 PEG。R/R Ph− B-ALL 與 T-ALL 新增 <code>Venetoclax</code> 方案與 <code>Revumenib</code> (KMT2A 重排)。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>總則提醒：</strong>本指引適用於 <strong>AYA（15–39 歲，成人腫瘤科照護情境）與成人 ALL</strong>。除另有標註外，所有建議均為 <strong>NCCN Category 2A</strong>。鑑於 ALL 治療與 MRD 管理之高度複雜性，強烈建議全程轉診至具 ALL 專長之醫學中心。
+      </div>
+    </section>
+
+    <!-- 2. DIAGNOSIS & WORKUP -->
+    <section class="card" id="diagnosis">
+      <div class="sec-header">
+        <h2>🔬 診斷標準、免疫分型與初始評估 (Workup)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-1</span>
+          <span class="code-tag">ALL-3</span>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener">🌳 WHO 5th B-ALL ↗</a>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch5-pre" target="_blank" rel="noopener">🌳 WHO 5th T-ALL ↗</a>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch2-alal" target="_blank" rel="noopener">🌳 WHO 5th ALAL/MPAL ↗</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>1. 診斷要件與病理檢查 (ALL-1)</h4>
+          <ul>
+            <li><strong>芽球門檻</strong>：一般需骨髓淋巴芽球 <strong>≥20%</strong>（特定情境下，具免疫表型單株性之淋巴芽球 &lt;20% 亦可診斷為 ALL）。</li>
+            <li><strong>周邊血替代</strong>：若臨床狀況無法行骨髓抽吸切片，且周邊血循環淋巴芽球足夠（一般標準 <strong>≥1,000/μL</strong>），可用周邊血替代進行診斷。</li>
+            <li><strong>必做血液病理評估</strong>：
+              <ul>
+                <li>Wright-Giemsa 骨髓抹片 + H&amp;E 骨髓切片與血塊切片型態學。</li>
+                <li>全面流式細胞儀免疫分型（Comprehensive flow cytometry）。</li>
+                <li><strong>基線白血病株 (Baseline clone)</strong> 之流式及／或分子特徵留存，以利後續 MRD 追蹤 (ALL-F)。</li>
+                <li>傳統 G-banded 中期染色體核型分析 (Karyotype)。</li>
+              </ul>
+            </li>
+            <li><strong>分子特徵檢測 (Molecular Characterization)</strong>：
+              <ul>
+                <li><strong>Interphase FISH</strong>（含主要重現性基因異常探針：染色體 4/10/17、t(12;21)/iAMP21、<code>BCR::ABL1</code>、<code>KMT2A</code>、<code>ABL1/ABL2/PDGFRB</code>、9p21.3 <code>CDKN2A</code>、<code>IGH::CRLF2</code>、<code>JAK2</code>）。</li>
+                <li><strong>B-ALL 必測 <code>BCR::ABL1</code> RT-PCR</strong>，並確認轉錄本大小（<strong>p190 vs p210</strong>）。</li>
+                <li>建議進行 <strong>多基因套組 NGS (MGPT)</strong> 偵測基因融合與致病性變異。</li>
+                <li>選配：若為非整倍體或核型分析不足，可加做 <strong>CMA / aCGH</strong>。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>2. 免疫表型與特殊鑑別重點 (ALL-1A)</h4>
+          <ul>
+            <li><strong>B-ALL 成熟階段</strong>（成人占 ~75%）：
+              <ul>
+                <li><strong>Early pre-B</strong>：TdT+、CD19/CD22/CD79a+、<strong>CD10 陰性</strong>（與 <code>KMT2A</code> 重排及不良預後高度相關）。</li>
+                <li><strong>Pre-B (Common B)</strong>：cIg+、CD10/CD19/CD22/CD79a+。</li>
+                <li><strong>CD20 陽性</strong>：多數研究定義為 <strong>&gt;20% 芽球</strong>表現 CD20（影響是否併用 Rituximab）。</li>
+                <li><strong>成熟 B-ALL / Burkitt 白血病</strong>：sIg+、輕鏈限制、TdT− → 請見 <a href="https://lichiahans.github.io/bcell-lymphoma-nccn-guide/" target="_blank" rel="noopener">NCCN B-Cell Lymphomas 指引 ↗</a>（不需維持治療）。</li>
+              </ul>
+            </li>
+            <li><strong>T-ALL / T-LBL</strong>（成人占 ~25%，cCD3+ 或 sCD3+）：分為 NOS、皮質型 (cortical)、成熟型（常缺 CD1a，伴 T-ALL11/12 重排）與 <strong>ETP-ALL</strong>。
+              <ul>
+                <li><strong>ETP-ALL 定義</strong>：缺乏 CD1a、CD8，CD5 陰性或弱表現 (&lt;75%)，且表現 ≥1 項骨髓／幹細胞標記（CD117, CD34, HLA-DR, CD13, CD33, CD11b, CD65）。</li>
+              </ul>
+            </li>
+            <li><strong>淋巴芽球淋巴瘤 (LL, B/T-cell)</strong>：骨髓芽球 &lt;20% 之腫塊表現，受惠於 <strong>ALL-like 療程</strong>（優於傳統淋巴瘤化療）。</li>
+            <li><strong>MPAL / ALAL</strong>：依 WHO 2022 與 ICC 2022 標準分類。<em>注意：ALL 表現骨髓標記 CD13、CD33 <strong>不排除 ALL 診斷，亦不代表預後較差</strong>。</em></li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>📋 初始評估檢查清單 (Workup, ALL-3)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>必做／建議檢查項目</th>
+              <th>臨床關鍵備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>基本血液與生化</strong></td>
+              <td>H&amp;P、CBC/DC、生化、LFTs、<strong>DIC 套組</strong>（D-dimer, fibrinogen, PT, PTT）、<strong>TLS 套組</strong>（LDH, uric acid, K, Ca, P）</td>
+              <td>高白血球或高腫瘤負荷者務必即早預防急性 TLS。</td>
+            </tr>
+            <tr>
+              <td><strong>感染與生育評估</strong></td>
+              <td>HBV、HCV、HIV 篩檢；機會性感染評估；育齡者驗孕、生育諮詢與保存</td>
+              <td>開始化療前完成生育保存討論與病毒性肝炎再活化評估。</td>
+            </tr>
+            <tr>
+              <td><strong>CNS 與髓外評估</strong></td>
+              <td><strong>腰椎穿刺 (LP) 併鞘內化療 (IT)</strong>；有神經症狀時行腦部對比 CT/MRI；症狀導向頸/胸/腹/骨盆對比 CT；睪丸檢查（必要時陰囊超音波）</td>
+              <td>建議<strong>首次 LP 與首次排定之 IT 治療同時執行</strong>（除非神經症狀需提前）。若懷疑或證實淋巴瘤侵犯，建議<strong>全身 PET/CT</strong>。T-ALL 特別常見睪丸侵犯。</td>
+            </tr>
+            <tr>
+              <td><strong>器官功能與移植準備</strong></td>
+              <td>心臟超音波或 MUGA（所有病人皆應考慮）、中央靜脈導管、<strong>強烈建議早期移植評估與捐贈者配對 (ALL-G)</strong>、遺傳易感評估 (ALL-A)</td>
+              <td>Anthracycline 為大多數療程骨幹，有心臟病史、曾用 anthracycline 或高齡者更需心功能基線評估。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. RISK STRATIFICATION -->
+    <section class="card" id="risk">
+      <div class="sec-header">
+        <h2>🧬 B-ALL 細胞遺傳與分子風險分層 &amp; 互動評估器</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-2</span>
+          <span class="code-tag">ALL-2A</span>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-ball-gen" target="_blank" rel="noopener">🌳 WHO 5th B-ALL 基因亞型 ↗</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box" style="border-top: 3px solid var(--ok-border);">
+          <h4 style="color: var(--ok-text);">🟢 Standard Risk（標準風險 B-ALL）</h4>
+          <ul>
+            <li><strong>高超二倍體 Hyperdiploidy</strong>（51–65 條染色體；合併第 4、10、17 號三體預後最佳）</li>
+            <li><strong><code>t(12;21)(p13;q22): ETV6::RUNX1</code></strong>（傳統核型常隱匿 cryptic，須靠 FISH 或 PCR 偵測）</li>
+            <li><strong><code>t(1;19)(q23;p13.3): TCF3::PBX1</code></strong></li>
+            <li><strong><code>DUX4</code> 重排</strong>（<em>重要：合併 <code>IKZF1</code> 變異時<strong>不</strong>構成不良預後</em>）</li>
+            <li><strong><code>PAX5 P80R</code></strong></li>
+            <li><strong><code>t(9;22)(q34;q11.2): BCR::ABL1</code></strong>（<strong>不含 <code>IKZF1 plus</code> 且無先前 CML 病史</strong>）</li>
+          </ul>
+          <div class="callout ok" style="margin-bottom:0;">
+            <strong>Ph+ ALL 鑑別提醒：</strong>建議於周邊血顆粒球 (granulocytes) 執行 interphase FISH 偵測 <code>BCR::ABL1</code>，以區分 <em>de novo</em> BP-CML 與 <em>de novo</em> Ph+ ALL。
+          </div>
+        </div>
+
+        <div class="box" style="border-top: 3px solid var(--danger-border);">
+          <h4 style="color: var(--danger-text);">🔴 Poor Risk（高／不良風險 B-ALL）</h4>
+          <ul>
+            <li><strong>低二倍體 Hypodiploidy</strong>（&lt;44 條）、<strong>Low hypodiploidy</strong>（30–39 條，高頻 <code>TP53</code> 突變 → 須評估 Li-Fraumeni 生殖系檢測）、<strong>Near triploidy</strong>（60–78 條；務必區分假性高超二倍體 masked hypodiploidy）</li>
+            <li><strong><code>TP53</code> 突變</strong></li>
+            <li><strong><code>KMT2A</code> 重排</strong>（<code>t(4;11)</code> 或其他 11q23 重排）</li>
+            <li><strong><code>IGH</code> 重排</strong>（含 <code>IGH::IL3</code> 融合）</li>
+            <li><strong><code>HLF</code> 重排</strong>（如 <code>TCF3::HLF</code>）、<strong><code>ZNF384</code> 重排</strong>、<strong><code>MEF2D</code> 重排</strong>、<strong><code>MYC</code> 重排</strong></li>
+            <li><strong><code>BCR::ABL1</code>-like (Ph-like) ALL</strong>：
+              <ul>
+                <li>JAK-STAT 類：<code>CRLF2r</code>, <code>EPORr</code>, <code>JAK1/2/3r</code>, <code>TYK2r</code>, <code>SH2B3/IL7R/JAK1/2/3</code> 突變</li>
+                <li>ABL 類：<code>ABL1</code>, <code>ABL2</code>, <code>PDGFRA</code>, <code>PDGFRB</code>, <code>FGFR</code> 重排</li>
+                <li>其他：<code>NTRK1/2/3r</code>, <code>FLT3r</code>, <code>LYNr</code>, <code>PTK2Br</code></li>
+              </ul>
+            </li>
+            <li><strong><code>PAX5alt</code></strong></li>
+            <li><strong><code>t(9;22) BCR::ABL1</code> 併 <code>IKZF1 plus</code> 及／或先前 CML</strong></li>
+            <li><strong><code>iAMP21</code></strong>（第 21 號染色體內擴增，FISH 偵測 <code>RUNX1</code> ≥5 copies）</li>
+            <li><strong><code>IKZF1</code> 變異</strong>（<code>IKZF1 plus</code> 指 IKZF1 缺失併 CDKN2A/CDKN2B/PAX5/PAR1 缺失且無 ERG 缺失；併 22q11.22 缺失亦不良；除外 <code>DUX4r</code>）</li>
+            <li><strong>複雜核型 Complex karyotype</strong>（≥5 項染色體異常）</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>🧮 互動工具：ALL 風險分層與 CR1 異體移植 (ALL-G) 速查器</h3>
+      <div class="box">
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="rkSubtype">ALL 亞型</label>
+            <select id="rkSubtype">
+              <option value="ph-neg">Ph− B-ALL</option>
+              <option value="ph-pos">Ph+ B-ALL</option>
+              <option value="t-all">T-ALL</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="rkGenetics">關鍵細胞遺傳／分子特徵</label>
+            <select id="rkGenetics">
+              <option value="std">標準風險（Hyperdiploidy / ETV6::RUNX1 / TCF3::PBX1 / DUX4r / PAX5 P80R / 無高風險變異）</option>
+              <option value="poor">高風險（KMT2Ar / TP53 / Hypodiploidy / iAMP21 / Complex / HLF / MYC / MEF2D / ZNF384 / PAX5alt / Ph-like JAK-STAT）</option>
+              <option value="phlike-abl">Ph-like (ABL-class 突變) 或單純 IKZF1 變異</option>
+              <option value="igh-other">非 IGH::CRLF2 之 IGH 重排</option>
+              <option value="ph-std">Ph+ 無 IKZF1 plus、無先前 CML</option>
+              <option value="ph-poor">Ph+ 併 IKZF1 plus 及／或先前 CML</option>
+              <option value="t-hr">T-ALL 高風險（ETP 表型 / RAS-PTEN 突變 / NOTCH1-FBXW7 野生型）</option>
+              <option value="t-std">非 ETP T-ALL（NOTCH1/FBXW7 突變且無 RAS/PTEN 突變）</option>
+            </select>
+          </div>
+          <div class="calc-field">
+            <label for="rkMrd">鞏固治療後 MRD 狀態</label>
+            <select id="rkMrd">
+              <option value="neg">MRD 陰性 (MRD−)</option>
+              <option value="pos">持續／復發 MRD 陽性 (MRD+)</option>
+            </select>
+          </div>
+        </div>
+        <div id="riskOutput" class="callout info" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- 4. Ph+ B-ALL -->
+    <section class="card" id="ph-pos">
+      <div class="sec-header">
+        <h2>⚡ Ph+ B-ALL 治療流程、方案與 BCR::ABL1 抗藥突變</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-4</span>
+          <span class="code-tag">ALL-D 1–8</span>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="step-label">Step 1 · 誘導 (Induction)</div>
+          <strong>臨床試驗 (Preferred)</strong> 或 <strong>全身治療 + TKI</strong>（皆含 CNS 預防）。<br>
+          • 開始 Blinatumomab 前，先以 TKI + 類固醇降細胞至 <strong>WBC &lt;10×10⁹/L</strong>。<br>
+          • Imatinib 一線僅限無法耐受廣效 TKI 者；PhALLCON 證實 Ponatinib MRD 反應優於 Imatinib。
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 2 · 誘導後評估 (ALL-E/F)</div>
+          • <strong>Marrow CR + MRD+</strong>：驗 <code>ABL1</code> 激酶區突變 → 首選 <strong>Blinatumomab + TKI</strong>，或 Multiagent + TKI（若 MRD 持續下降可續用，一般 &gt;3 個月仍 MRD+ 才換藥），或 TKI。<br>
+          • <strong>Marrow CR + MRD−</strong>：Blinatumomab + TKI、續用 Multiagent + TKI、TKI、或合適者 Allo-HCT。<br>
+          • <strong>未達 CR</strong>：驗 <code>ABL1</code> 突變 → R/R (ALL-8)。
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 3 · 鞏固後與維持</div>
+          • <strong>MRD− CR</strong>：<strong>TKI 維持</strong>（單獨 TKI [若移植後或曾用 Blina+TKI]、POMP + TKI、或 Vincristine/Pred + TKI）或考慮 Allo-HCT + <strong>移植後 TKI 維持 ≥2 年</strong>。<br>
+          • <strong>MRD 持續／惡化／復發</strong>：驗 <code>ABL1</code> 突變 → R/R (ALL-8)。
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Ph+ B-ALL 臨床關鍵備註 (ALL-4A / ALL-D 1)：</strong>
+        <ul style="margin-bottom:0;">
+          <li><strong>BCR::ABL1 qPCR 陽性陷阱</strong>：可能反映骨髓系 (myeloid compartment) 殘留而非淋巴芽球殘留，可行流式分選 (flow sorting) 或 <strong>NGS MRD</strong> 釐清（不必然代表 CML 芽球轉化）。</li>
+          <li><strong>Ponatinib 血管毒性降量</strong>：具嚴重血管事件風險（中風、心肌梗塞、組織缺血）；達 MRD− CR 後依方案降量至最低有效劑量 <strong>15 mg</strong>。</li>
+          <li><strong>Asciminib ± 另一 TKI</strong>：一線為 <span class="badge b-cat2b">Cat 2B</span>（限多種 TKI 不耐受或禁忌者）；注意 Asciminib 抗藥突變可能位於激酶區之外。</li>
+          <li><strong>≤21 歲且達 MRD− 者</strong>：Allo-HCT 可能不比化療 + TKI 具優勢。轉換鞏固前須待血球恢復（評估 TKI 骨髓抑制並考慮減量）。</li>
+        </ul>
+      </div>
+
+      <h3>💊 Ph+ B-ALL 一線誘導與鞏固方案比較 (ALL-D 5–8)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>族群</th>
+              <th>誘導方案 (Induction)</th>
+              <th>鞏固與維持重點 (Consolidation / Maintenance)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AYA 與 &lt;65 歲無重大共病</strong></td>
+              <td>
+                <span class="badge b-pref">Preferred</span> 臨床試驗<br>
+                <strong>Other Recommended</strong>（TKI 併用）：<br>
+                • <strong>Blinatumomab</strong>（無化療誘導；前導 TKI+類固醇降 WBC &lt;10k）<br>
+                • <strong>HyperCVAD</strong>（± Rituximab 若 CD20+ 且 &lt;60 歲）<br>
+                <strong>Useful in Certain Circumstances</strong>：TKI + 類固醇、TKI + Vincristine/Dex（後續需接鞏固）
+              </td>
+              <td>
+                <strong>鞏固</strong>：<br>
+                • <strong>Blinatumomab + TKI</strong>（MRD+ 首選；MRD− 亦應考量）<br>
+                • Multiagent + TKI（HyperCVAD 或 Vincristine+Dex 方案之多藥鞏固）<br>
+                • 單獨 TKI（不適合額外治療者）<br>
+                <strong>維持</strong>：POMP + TKI、Vincristine+Pred + TKI、或 TKI 單藥（移植後或曾用 Blina+TKI；移植後至少 2 年）。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>≥65 歲或具重大共病</strong></td>
+              <td>
+                <span class="badge b-pref">Preferred</span> 臨床試驗<br>
+                <strong>低強度 (Low)</strong>（TKI 併用）：Blinatumomab、類固醇、Vincristine + Dex<br>
+                <strong>中強度 (Moderate)</strong>（TKI 併用）：<br>
+                • <strong>Dose-adjusted EPOCH</strong>（± Rituximab 若 CD20+）<br>
+                • <strong>Mini-hyperCVD</strong>（無 anthracycline）<br>
+                • <strong>PhALLCON 方案</strong>（Vincristine + Dex + Ponatinib）
+              </td>
+              <td>
+                <strong>低強度鞏固</strong>：Vincristine+Dex（可用 mini-hyperCVD）+ TKI<br>
+                <strong>中強度鞏固</strong>（TKI 併用）：<br>
+                • DA-EPOCH（± Rituximab）<br>
+                • Mini-hyperCVD → <strong>Blinatumomab</strong> <span class="badge b-new">v3.2026</span><br>
+                • PhALLCON（MTX 交替 Ara-C）<br>
+                <strong>維持</strong>：同左（含 IT 化療依方案）。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>⚡ 互動工具：BCR::ABL1 激酶區突變與 TKI 抗藥速查 (ALL-D 2)</h3>
+      <p style="font-size:13.5px;color:var(--text-muted);">點選檢出之突變位點，下方表格立即標示<strong style="color:var(--danger-text);">抗藥／避免使用 (紅)</strong> 與 <strong style="color:var(--ok-text);">具活性可考慮 (綠)</strong> 之 TKI：</p>
+      <div class="mut-pills" id="mutPills">
+        <button class="mut-pill active" data-mut="ALL">顯示全部</button>
+        <button class="mut-pill" data-mut="T315I">T315I</button>
+        <button class="mut-pill" data-mut="T315A">T315A</button>
+        <button class="mut-pill" data-mut="F317L">F317L</button>
+        <button class="mut-pill" data-mut="V299L">V299L</button>
+        <button class="mut-pill" data-mut="Y253H">Y253H</button>
+        <button class="mut-pill" data-mut="E255K/V">E255K/V</button>
+        <button class="mut-pill" data-mut="F359V/I/C">F359V/I/C</button>
+        <button class="mut-pill" data-mut="G250E">G250E</button>
+        <button class="mut-pill" data-mut="A337T">A337T</button>
+        <button class="mut-pill" data-mut="P465S">P465S</button>
+        <button class="mut-pill" data-mut="M244V">M244V</button>
+      </div>
+      <div class="table-wrap">
+        <table id="tkiTable">
+          <thead>
+            <tr>
+              <th>TKI 藥物</th>
+              <th>抗藥相關突變 (Mutations Associated with Resistance)</th>
+              <th>臨床選藥備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-resist="A337T,P465S,M244V,F359V/I/C">
+              <td><strong>Asciminib</strong></td>
+              <td><code>A337T</code>, <code>P465S</code>, <code>M244V</code>, <code>F359V/I/C</code></td>
+              <td>高劑量對 <strong>T315I</strong> 有效；對多線 TKI 抗藥／惡化有效（一線 Cat 2B；R/R 可單用或併其他 TKI）。</td>
+            </tr>
+            <tr data-resist="T315I,V299L,G250E,F317L">
+              <td><strong>Bosutinib</strong></td>
+              <td><code>T315I</code>, <code>V299L</code>, <code>G250E</code>, <code>F317L</code></td>
+              <td>Ph+ ALL 資料有限；若為 <code>F317L</code> 突變，<strong>Nilotinib 優於 Bosutinib</strong>。</td>
+            </tr>
+            <tr data-resist="T315I,T315A,F317L,V299L">
+              <td><strong>Dasatinib</strong></td>
+              <td><code>T315I/A</code>, <code>F317L/V/I/C</code>, <code>V299L</code></td>
+              <td>CNS 穿透率較 Imatinib 佳；常用於無化療誘導（Dasatinib + Blinatumomab）。</td>
+            </tr>
+            <tr data-resist="T315I,Y253H,E255K/V,F359V/I/C,G250E">
+              <td><strong>Nilotinib</strong></td>
+              <td><code>T315I</code>, <code>Y253H</code>, <code>E255K/V</code>, <code>F359V/C/I</code>, <code>G250E</code></td>
+              <td>對 <code>F317L</code> 與 <code>V299L</code> 仍具活性。</td>
+            </tr>
+            <tr data-resist="">
+              <td><strong>Ponatinib</strong></td>
+              <td><strong>None（單點突變無抗藥）</strong></td>
+              <td>對 <strong>T315I</strong> 有效；僅罕見複合突變（同一等位基因 ≥2 突變，如 <code>E255V/T315I</code>）可致抗藥。達 MRD− CR 後降量至 15 mg 減低血管事件。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Ph- B-ALL -->
+    <section class="card" id="ph-neg">
+      <div class="sec-header">
+        <h2>💊 Ph− B-ALL 治療流程與用藥方案</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-5</span>
+          <span class="code-tag">ALL-D 10–15</span>
+        </div>
+      </div>
+
+      <div class="callout purple">
+        <strong>🌟 ECOG-ACRIN E1910 重大典範轉移 (ALL-5 / ALL-D 13–14)：</strong>
+        Ph− B-ALL 達骨髓完全緩解 (Marrow CR) 後，<strong>無論 MRD 陽性或 MRD 陰性</strong>，<strong><code>Blinatumomab (Preferred) + 續用多藥化療</code></strong> 均為首選鞏固治療！（3 年 OS 85% vs 68%, P=.002）。若病人無法耐受多藥化療，可單用 Blinatumomab 鞏固。
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="step-label">Step 1 · 誘導 (Induction)</div>
+          臨床試驗 (Preferred) 或依年齡／體能選用全身性方案（均含 CNS 預防；CD20+ 且 &lt;60 歲加 Rituximab）。
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 2 · 誘導後評估</div>
+          • <strong>Marrow CR (MRD+ 或 MRD−)</strong>：<strong>Blinatumomab (Preferred) + 續用多藥化療</strong>，或 Blinatumomab 單用（MRD− 高風險亦可考慮 Allo-HCT）。<br>
+          • <strong>未達 CR</strong>：考慮 NGS → R/R (ALL-8)。
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 3 · 鞏固後與維持</div>
+          • <strong>MRD− CR</strong>：<strong>Allo-HCT</strong>（高風險基因型或 MRD 清除緩慢者）或 <strong>POMP 維持</strong>（或 Blinatumomab 交替 POMP）。<br>
+          • <strong>MRD 持續／復發或髓外惡化</strong> → R/R (ALL-8)。
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="phn-aya">AYA (15–39歲) &amp; &lt;65歲無重大共病</button>
+        <button class="tab-btn" data-tab="phn-old">≥65歲 或 具重大共病</button>
+        <button class="tab-btn" data-tab="phn-maint">維持治療與藥物替代原則</button>
+      </div>
+
+      <div id="phn-aya" class="tab-panel active">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>適用族群</th>
+                <th>建議等級與方案</th>
+                <th>誘導核心成分 (ALL-D 11)</th>
+                <th>鞏固核心成分 (ALL-D 13)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2"><strong>僅限 AYA 無重大共病</strong><br>（兒童啟發療程）</td>
+                <td><span class="badge b-pref">Preferred</span> <strong>CALGB 10403</strong></td>
+                <td>Daunorubicin, pegaspargase, prednisone, vincristine</td>
+                <td>Cyclophosphamide, cytarabine, 6-MP, pegaspargase, vincristine（＋納入 Blinatumomab）</td>
+              </tr>
+              <tr>
+                <td><span class="badge b-pref">Preferred</span> <strong>DFCI Protocol 00-01</strong></td>
+                <td>Doxorubicin, HD-MTX, pegaspargase, prednisone, vincristine</td>
+                <td>Dexamethasone, doxorubicin, 6-MP, MTX, pegaspargase, vincristine（＋納入 Blinatumomab）</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>AYA 與 &lt;65 歲無重大共病</strong></td>
+                <td><strong>ECOG 1910</strong><br>（研究年齡 30–70 歲）</td>
+                <td>Cyclophosphamide, cytarabine, daunorubicin, dex, 6-MP, pegaspargase (&lt;55歲), vincristine, ± rituximab (CD20+)</td>
+                <td>Cyclophosphamide, cytarabine, daunorubicin, dex, etoposide, 6-MP, HD-MTX, pegaspargase, vincristine, ± rituximab，<strong>交替 Blinatumomab</strong></td>
+              </tr>
+              <tr>
+                <td><strong>HyperCVAD</strong></td>
+                <td>Hyperfractionated cyclophosphamide, vincristine, doxorubicin, dex 交替 HD-MTX, dose-adjusted Ara-C；± rituximab (CD20+)</td>
+                <td>續用 HyperCVAD 交替 HD-MTX/Ara-C ± rituximab，<strong>併序貫 Blinatumomab</strong></td>
+              </tr>
+              <tr>
+                <td><strong>MSKCC (CCG-1882)</strong><br>（≥18 至 &lt;60 歲）</td>
+                <td>Cyclophosphamide, cytarabine, daunorubicin, 6-MP, pegaspargase, prednisone, vincristine</td>
+                <td>Cyclophosphamide, cytarabine, daunorubicin, dex, HD-MTX, pegaspargase, prednisone, thioguanine, vincristine</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="phn-old" class="tab-panel">
+        <div class="callout info">
+          <strong>高齡評估原則 (ALL-D 3)：</strong>實際年齡並非體能之良好指標，應個別評估器官儲備、共病、PS 及 ADL/IADL。可視需要減量 PEG (1,000 IU/m²)、anthracycline (50%) 或其他骨髓抑制藥物；皆應含 CNS 預防、抗微生物預防與 G-CSF 支持。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>強度分級</th>
+                <th>方案名稱</th>
+                <th>誘導與鞏固重點 (ALL-D 12 / 14)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>低強度 (Low)</strong></td>
+                <td>Vincristine + Prednisone<br>POMP</td>
+                <td>姑息性或極度虛弱病人（6-MP, vincristine, MTX, prednisone）。</td>
+              </tr>
+              <tr>
+                <td rowspan="6"><strong>中強度 (Moderate)</strong></td>
+                <td><strong>InO + mini-hyperCVD</strong> <span class="badge b-new">v3.2026</span></td>
+                <td>無 anthracycline；mini-hyperCVD + InO 交替 Ara-C/MTX/InO（CD20+ 加 rituximab），鞏固含<strong>序貫 Blinatumomab</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>Mini-hyperCVD</strong> (± Venetoclax)</td>
+                <td>Hyperfractionated Cy, Vcr, Dex 交替 MTX/Ara-C（± Rituximab / 序貫 Blina，或併用 Venetoclax）。</td>
+              </tr>
+              <tr>
+                <td><strong>ALL-INITIAL-1</strong> <span class="badge b-cat2b">Cat 2B</span></td>
+                <td>誘導：InO + Dexamethasone；鞏固：GMALL 年齡調整化療（± Rituximab）。</td>
+              </tr>
+              <tr>
+                <td><strong>ALLIANCE A041703</strong> <span class="badge b-cat2b">Cat 2B</span></td>
+                <td><strong>全無化療</strong>：誘導 InO 單藥 → 鞏固 <strong>Blinatumomab</strong>。</td>
+              </tr>
+              <tr>
+                <td><strong>Modified DFCI 91-01</strong></td>
+                <td>Dex, doxorubicin, MTX, pegaspargase, vincristine（減量兒童啟發方案）。</td>
+              </tr>
+              <tr>
+                <td><strong>高強度 (High)</strong>：<strong>ECOG 1910</strong></td>
+                <td>適合體能極佳之 65–70 歲（不含 PEG；交替 Blinatumomab）。</td>
+              </tr>
+              <tr>
+                <td><strong>特定情境 (Useful)</strong></td>
+                <td>ALLOLD07 (PETHEMA)、CALGB 9111、EWALL、GMALL (+Rituximab)、GRAALL</td>
+                <td>依中心經驗選用；GMALL 顯示發病前 ECOGb ≥2 誘導死亡率顯著升高。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="phn-maint" class="tab-panel">
+        <ul>
+          <li><strong>Ph− B-ALL 維持方案 (ALL-D 15)</strong>：
+            <ul>
+              <li><strong>POMP</strong>（每日 6-MP、每週 MTX、每月 Vincristine + Prednisone；通常 2–3 年，含 IT 化療依方案）。</li>
+              <li><strong>Blinatumomab 交替 POMP</strong>：適用於以 <code>InO + mini-hyperCVD + Blina</code> 或 <code>HyperCVAD + Blina</code> 誘導者。</li>
+            </ul>
+          </li>
+          <li><strong>藥物重要替代規則 (ALL-D 1 / 12A)</strong>：
+            <ul>
+              <li><strong>≤21 歲</strong>：以 <strong>Calaspargase pegol-mknl (Cal-PEG)</strong> 取代 pegaspargase。</li>
+              <li>對 E. coli 來源天門冬胺酸酶過敏：改用 <strong>ERW-rywn</strong> 完成全療程。</li>
+              <li><strong>6-MP 基因檢測</strong>：尤其<strong>東亞裔與西班牙裔</strong>或出現重度嗜中性球低下者，應考慮檢測 <strong><code>TPMT</code> 與 <code>NUDT15</code></strong> 基因多型性以調整劑量！</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. T-ALL -->
+    <section class="card" id="t-all">
+      <div class="sec-header">
+        <h2>🛡️ T-ALL 治療流程與用藥方案</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-6</span>
+          <span class="code-tag">ALL-D 17–22</span>
+          <a class="who-pill" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch5-etp" target="_blank" rel="noopener">🌳 WHO 5th ETP-ALL ↗</a>
+        </div>
+      </div>
+
+      <div class="flow-row">
+        <div class="flow-step">
+          <div class="step-label">Step 1 · 誘導 (Induction)</div>
+          臨床試驗 (Preferred) 或全身性多藥化療（皆含 CNS 預防）。<br>
+          <strong>v3.2026 新增</strong>：<code>HyperCVAD + venetoclax</code> 納入 AYA 及 &lt;65 歲一線選項！
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 2 · 誘導後評估</div>
+          • <strong>Marrow CR (MRD+)</strong>：續用多藥化療。<br>
+          • <strong>Marrow CR (MRD−)</strong>：續用多藥化療，或考慮 Allo-HCT。<br>
+          • <strong>未達 CR</strong>：考慮 NGS → R/R (ALL-8)。
+        </div>
+        <div class="flow-step">
+          <div class="step-label">Step 3 · 鞏固後與維持</div>
+          • <strong>MRD− CR</strong>：<strong>Allo-HCT</strong>（高風險特徵或 MRD 清除慢者）或 <strong>POMP 維持</strong>（± Nelarabine）。<br>
+          • <strong>MRD 持續／復發</strong> → R/R (ALL-8)。
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>💡 Nelarabine 角色與高風險 T-ALL 定義 (ALL-6 / ALL-D 20)：</strong>
+        <ul style="margin-bottom:0;">
+          <li><strong>Nelarabine 加入鞏固</strong>（COG AALL0434、HyperCVAD + venetoclax、GRAALL-2014、Mini-hyperCVD）：COG AALL0434 證實可顯著提升 4 年 DFS（88.9% vs 83.3%）並<strong>有效降低 CNS 復發風險</strong>，特別建議用於 <strong>≤30 歲高 CNS 復發風險者</strong>（如 CNS-3、高 WBC）。<em>注意：GRAALL-2014 T 顯示非 ETP 高風險 T-ALL 受惠於 Nelarabine，而 ETP-ALL 未明顯受惠。</em></li>
+          <li><strong>高風險 T-ALL 定義</strong>（強烈建議 CR1 Allo-HCT）：<strong>ETP 表型</strong>、或 <strong><code>RAS/PTEN</code> 突變</strong>及／或 <strong><code>NOTCH1/FBXW7</code> 野生型 (wild-type)</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>適用族群</th>
+              <th>誘導方案 (ALL-D 17–19)</th>
+              <th>鞏固與維持重點 (ALL-D 20–22)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>僅限 AYA 無重大共病</strong></td>
+              <td>
+                <span class="badge b-pref">Preferred</span> <strong>CALGB 10403</strong>、<strong>COG AALL0434</strong>（皆為兒童啟發 4 藥誘導）<br>
+                <strong>Other</strong>：DFCI 00-01、MSKCC CCG-1882 (≥18 歲)
+              </td>
+              <td>COG AALL0434 鞏固與維持含 <strong>± Nelarabine</strong>（其餘為兒童啟發強化＋POMP 維持）。</td>
+            </tr>
+            <tr>
+              <td><strong>AYA 與 &lt;65 歲無重大共病</strong></td>
+              <td>
+                • <strong>HyperCVAD</strong><br>
+                • <strong>HyperCVAD + venetoclax</strong> <span class="badge b-new">v3.2026 新增</span>
+              </td>
+              <td>
+                • HyperCVAD 交替 HD-MTX/Ara-C。<br>
+                • <strong>HyperCVAD + venetoclax</strong>：鞏固交替 <strong>nelarabine + pegaspargase</strong> 與 HD-MTX/Ara-C + venetoclax；維持為 POMP 交替強化療程。
+              </td>
+            </tr>
+            <tr>
+              <td><strong>僅限 &lt;65 歲成人無重大共病</strong></td>
+              <td><strong>Dose-adjusted GRAALL-2014</strong>（Cy, daunorubicin, PEG, pred, vcr）</td>
+              <td>鞏固與維持可加 <strong>± Nelarabine</strong>（依年齡調整強度，45–59 歲減量大幅降低誘導死亡率）。</td>
+            </tr>
+            <tr>
+              <td><strong>≥65 歲或重大共病</strong></td>
+              <td>
+                <strong>低強度</strong>：Vincristine + Prednisone、POMP<br>
+                <strong>中強度</strong>：ALLOLD07、GMALL、GRAALL、Mini-hyperCVD、Modified DFCI 91-01
+              </td>
+              <td>依原方案鞏固（Mini-hyperCVD 鞏固可加 ± Nelarabine）與標準 POMP 維持。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 7. RELAPSED / REFRACTORY -->
+    <section class="card" id="rr">
+      <div class="sec-header">
+        <h2>🔄 復發／難治型 (Relapsed/Refractory) 治療策略</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-8</span>
+          <span class="code-tag">ALL-D 24–28</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>R/R 共通四大原則 (ALL-8)：</strong>
+        1. <strong>孤立髓外復發</strong>（CNS 或睪丸）必須合併全身性治療以防骨髓復發；所有 R/R 皆須考慮 CNS 預防。<br>
+        2. <strong>晚期復發（距初診 &gt;3 年）</strong>：Ph− B-ALL 與 T-ALL 可考慮重新使用初診誘導方案。<br>
+        3. <strong>鞏固性 Allo-HCT</strong>：未曾移植者達第二次緩解 (CR2) 時<strong>強烈建議 Allo-HCT</strong>；但 <strong>CAR-T 後</strong>是否需接 Allo-HCT 角色未明（ELIANA 顯示部分 Tisa-cel 病人具持續 B 細胞缺乏可長期緩解）。<br>
+        4. <strong>移植後復發</strong>：可考慮第二次 Allo-HCT 及／或供者淋巴球輸注 (DLI)。
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="rr-phpos">R/R Ph+ B-ALL (ALL-D 24)</button>
+        <button class="tab-btn" data-tab="rr-phneg">R/R Ph− B-ALL (ALL-D 26)</button>
+        <button class="tab-btn" data-tab="rr-tall">R/R T-ALL (ALL-D 28)</button>
+      </div>
+
+      <div id="rr-phpos" class="tab-panel active">
+        <p><strong>第一步：務必進行 <code>ABL1</code> 激酶區分子突變檢測</strong>（見上方 TKI 抗藥速查表），優先考慮臨床試驗。</p>
+        <ul>
+          <li><strong>換用 TKI</strong>：<code>Asciminib ± 另一 TKI</code> <span class="badge b-new">v2.2026</span>、Bosutinib、Dasatinib、Imatinib、Nilotinib、Ponatinib（可單用或搭配一線未曾使用之 ALL-D 5 方案）。</li>
+          <li><strong>免疫標靶併用 TKI</strong>：<code>Blinatumomab ± TKI</code>（反應不受 T315I 影響）、<code>Inotuzumab ozogamicin ± TKI</code>。</li>
+          <li><strong>CD19 CAR-T 細胞治療</strong>：
+            <ul>
+              <li><strong>Tisagenlecleucel</strong>（&lt;26 歲、難治或 ≥2 次復發，且曾接受含 2 種 TKI 治療）</li>
+              <li><strong>Brexucabtagene autoleucel</strong>（成人，曾接受含 TKI 治療）</li>
+              <li><strong>Obecabtagene autoleucel</strong>（成人，曾接受含 TKI 治療；Grade ≥3 CRS/ICANS 發生率較低）</li>
+            </ul>
+          </li>
+          <li><strong>對 TKI 難治者</strong>：可採用 R/R Ph− B-ALL 方案 (ALL-D 26)。</li>
+        </ul>
+      </div>
+
+      <div id="rr-phneg" class="tab-panel">
+        <p><strong>第一步：補做分子特徵分析與 MRD 評估（若先前未做）</strong>，優先考慮臨床試驗。</p>
+        <div class="grid-2">
+          <div class="box">
+            <h4>⭐ Preferred（首選免疫／細胞治療）</h4>
+            <ul>
+              <li><strong>Blinatumomab</strong> (抗 CD19/CD3) <span class="badge b-cat1">Cat 1</span> ± 多藥化療（高骨髓芽球 ≥50% 者效果較差，建議先降細胞）</li>
+              <li><strong>Inotuzumab ozogamicin</strong> (抗 CD22 ADC) <span class="badge b-cat1">Cat 1</span>（CR/CRi 80.7%；嚴防肝臟 SOS！）</li>
+              <li><strong>Tisagenlecleucel</strong>（&lt;26 歲，難治或 ≥2 次復發）</li>
+              <li><strong>Brexucabtagene autoleucel</strong>（成人 R/R B-ALL）</li>
+              <li><strong>Obecabtagene autoleucel</strong>（成人 R/R B-ALL）</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>📋 Other Recommended（其他建議）</h4>
+            <ul>
+              <li><strong>InO + mini-hyperCVD</strong>（CD20+ 加 rituximab，± 序貫 blinatumomab）<span class="badge b-new">v3.2026</span></li>
+              <li><strong>Revumenib</strong>（Menin 抑制劑，限 <strong><code>KMT2A</code> 重排</strong>；<em>警覺致命性分化症候群，懷疑時立即給類固醇與血流動力學監測！</em>）</li>
+              <li><strong>Venetoclax 方案</strong>（如 mini-hyperCVD + venetoclax）<span class="badge b-new">v1.2026</span></li>
+              <li>Augmented HyperCVAD、MOpAD（無 anthracycline，心功能不良者可考慮）</li>
+              <li>Clofarabine 單藥或併用（Cy + Etoposide；高度骨髓抑制與肝毒性）</li>
+              <li>Fludarabine 基礎（FLAG-IDA、FLAM）、高劑量 Ara-C（如 HD-AraC + Ida + IT MTX）、烷化劑組合（Etoposide + Ifosfamide + Mitoxantrone）</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="rr-tall" class="tab-panel">
+        <p><span class="badge b-pref">Preferred</span> <strong>臨床試驗</strong>（R/R T-ALL 預後極具挑戰，優先入組臨床試驗；亦可依分子突變考慮標靶藥物）。</p>
+        <ul>
+          <li><strong>Nelarabine</strong> ± Etoposide + Cyclophosphamide（成人單藥 CR/CRi ~31%；注意周邊及中樞神經毒性）。</li>
+          <li><strong>Venetoclax 方案</strong>：併用 HMA（azacitidine 或 decitabine）、hyperCVAD、nelarabine 或 mini-hyperCVD（特別對 <code>PHF6</code> 變異或 ETP-ALL 具潛力）。</li>
+          <li><strong>Revumenib</strong>（限 <strong><code>KMT2A</code> 重排</strong>；警覺分化症候群與 QTc 延長）。</li>
+          <li><strong>Bortezomib 方案</strong>（併用再誘導化療）。</li>
+          <li><strong>Daratumumab 方案</strong> (抗 CD38) <span class="badge b-cat2b">Cat 2B</span>。</li>
+          <li>高劑量 Cytarabine (HiDAC)、Mitoxantrone + Etoposide + Cytarabine。</li>
+          <li><strong>可沿用 R/R Ph− B-ALL 化療方案</strong>：Augmented hyperCVAD、Clofarabine ± Cy/Etoposide、MOpAD、FLAG-IDA、FLAM、高劑量 Ara-C、烷化劑組合。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8. MRD & ALLO-HCT -->
+    <section class="card" id="mrd-hct">
+      <div class="sec-header">
+        <h2>🎯 MRD 評估原則 (ALL-F) 與異體造血幹細胞移植 (ALL-G)</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-F</span>
+          <span class="code-tag">ALL-G</span>
+          <span class="badge b-new">v1.2026 全新專章</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <h4>🔬 MRD 檢測核心原則 (ALL-F)</h4>
+          <ul>
+            <li><strong>首選方法</strong>：<strong>FDA 核准之 NGS 檢測</strong>（偵測融合基因或 Ig/TCR 單株重排，不需病人專屬引子），敏感度達 <strong>10⁻⁶ (0.0001%)</strong>。</li>
+            <li><strong>其他方法</strong>：高敏感度多色流式細胞儀（≥6 色）或 RQ-PCR，敏感度達 <strong>10⁻⁴ (0.01%)</strong>。<em>若流式 MRD 陰性，建議以 FDA 核准 NGS 確認陰性。</em></li>
+            <li><strong>最佳檢體</strong>：骨髓抽吸<strong>第一管小量 (≤3 mL)</strong> 以免周邊血稀釋；使用 FDA 核准 NGS 時，<strong>周邊血</strong>可作為低侵入性補充。</li>
+            <li><strong>流式實驗室重要通知</strong>：若病人曾接受<strong>免疫治療</strong>（單株抗體、雙特異抗體、CAR-T）或 HCT，務必通知實驗室以免抗原消失導致誤判！</li>
+            <li><strong>標準檢測時間點</strong>：
+              <ol>
+                <li>初始誘導完成時 (End of Induction)</li>
+                <li>鞏固治療結束時 (End of Consolidation)</li>
+                <li><strong>異體 HCT 前 (Prior to allogeneic HCT)</strong> <span class="badge b-new">v1.2026</span></li>
+                <li>依方案／風險或分子復發增加序列監測頻率（Ph+ ALL 停用 TKI 者亦然）。</li>
+              </ol>
+            </li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🏥 CR1 異體造血幹細胞移植適應症 (ALL-G)</h4>
+          <ul>
+            <li><strong>Ph− B-ALL</strong>：
+              <ul>
+                <li>具 <strong>ALL-2 高風險突變</strong>者 → <strong>強烈考慮 Allo-HCT</strong>。</li>
+                <li>例外：Ph-like 併 <strong>ABL-class 突變</strong>或單純 <strong><code>IKZF1</code> 變異</strong>者，若達<strong>持續 MRD−</strong> 可能不需移植。</li>
+                <li>非 <code>IGH::CRLF2</code> 之 <code>IGH</code> 重排 → 依 MRD 決定。</li>
+                <li>不論基因型，<strong>免疫鞏固後仍持續 MRD+</strong> → 考慮 Allo-HCT。</li>
+                <li>若無法取得免疫鞏固 (Blinatumomab)，成人非高風險亦可考慮。</li>
+              </ul>
+            </li>
+            <li><strong>Ph+ B-ALL</strong>：
+              <ul>
+                <li>鞏固後達 <strong>MRD− 者，CR1 不常規建議 Allo-HCT</strong>。</li>
+                <li>若任何時間點復發、或<strong>鞏固後仍 MRD+</strong> → 考慮 Allo-HCT（移植後儘早接 TKI 維持至少 2 年）。</li>
+              </ul>
+            </li>
+            <li><strong>T-ALL</strong>：
+              <ul>
+                <li>具高風險特徵（<strong>ETP 表型</strong>、或 <strong><code>RAS/PTEN</code> 突變</strong>及／或 <strong><code>NOTCH1/FBXW7</code> 野生型</strong>）→ <strong>不論 MRD 反應皆強烈考慮 Allo-HCT</strong>。</li>
+                <li>非 ETP T-ALL 若鞏固後持續或復發 MRD → 考慮 Allo-HCT。</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. EXTRAMEDULLARY, RESPONSE & SURVEILLANCE -->
+    <section class="card" id="extramed-resp">
+      <div class="sec-header">
+        <h2>🧠 髓外侵犯 (CNS／睪丸)、療效評估與長期追蹤</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-B</span>
+          <span class="code-tag">ALL-E</span>
+          <span class="code-tag">ALL-7</span>
+        </div>
+      </div>
+
+      <h3>1. CNS 分級、預防與放療原則 (ALL-B)</h3>
+      <div class="grid-2">
+        <div class="box">
+          <h4>CNS 狀態分級</h4>
+          <ul>
+            <li><strong>CNS-1</strong>：CSF 無淋巴芽球（不論 WBC 數；僅流式陽性者風險可能較高但證據有限）。</li>
+            <li><strong>CNS-2</strong>：CSF WBC <strong>&lt;5/μL</strong> 且見淋巴芽球。</li>
+            <li><strong>CNS-3</strong>：CSF WBC <strong>≥5/μL</strong> 且見淋巴芽球（或顱神經麻痺等臨床徵象）。</li>
+            <li><strong>全體皆須 CNS 預防</strong>：初診 CNS 侵犯僅 3%–7%，但未預防者 &gt;50% 最終發生 CNS 白血病！以全身性（HD-MTX, Ara-C, PEG）及 IT（單藥 MTX 或 Triple IT: MTX + Ara-C + 類固醇）為主，<strong>可避免常規預防性全腦放療</strong>。</li>
+          </ul>
+          <h4>放療劑量 (RT)</h4>
+          <ul>
+            <li><strong>CNS-3 或顱神經侵犯</strong>（初診或誘導後持續）：全腦放療 <strong>18 Gy (1.8–2.0 Gy/fx)</strong>，照野須涵蓋<strong>全腦＋眼球後半部，下界含 C2</strong>（不同於實體瘤腦轉移！）。</li>
+            <li><strong>睪丸侵犯</strong>（誘導結束未完全消退）：於第一療程維持治療同步雙側睪丸放療 <strong>24 Gy (2.0 Gy/fx)</strong>。</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h4>🧮 Traumatic LP (Steinherz-Bleyer) CNS 判定計算機</h4>
+          <p style="font-size:12.5px;color:var(--text-muted);margin-top:0;">適用情境：周邊血有芽球、LP 創傷性出血且 CSF WBC ≥5/μL 併芽球。比較 <code>(CSF WBC/RBC) ÷ (Blood WBC/RBC)</code>。</p>
+          <div class="calc-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div class="calc-field">
+              <label for="csfWbc">CSF WBC (/μL)</label>
+              <input type="number" id="csfWbc" value="15" min="0" step="0.1" />
+            </div>
+            <div class="calc-field">
+              <label for="csfRbc">CSF RBC (/μL)</label>
+              <input type="number" id="csfRbc" value="5000" min="1" step="1" />
+            </div>
+            <div class="calc-field">
+              <label for="bldWbc">Blood WBC (/μL)</label>
+              <input type="number" id="bldWbc" value="40000" min="1" step="100" />
+            </div>
+            <div class="calc-field">
+              <label for="bldRbc">Blood RBC (/μL)</label>
+              <input type="number" id="bldRbc" value="3500000" min="1" step="10000" />
+            </div>
+          </div>
+          <div id="lpResult" class="callout info" style="margin-bottom:0;"></div>
+        </div>
+      </div>
+
+      <h3>2. 療效評估標準 (ALL-E 1–2) 與追蹤 (ALL-7)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>類別</th>
+              <th>核心定義標準</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CR（完全緩解）</strong></td>
+              <td>無循環芽球及髓外病灶；骨髓三系造血且芽球 <strong>&lt;5%</strong>；<strong>ANC ≥1,000/μL</strong> 且 <strong>Platelets ≥100,000/μL</strong>。（註：MRD 另計）</td>
+            </tr>
+            <tr>
+              <td><strong>CRh / CRi</strong></td>
+              <td><strong>CRh</strong>：符合 CR 且血球部分恢復（ANC ≥500/μL 且 Plt ≥50,000/μL）。<strong>CRi</strong>：符合 CR 但 ANC &lt;1,000 或 Plt &lt;100,000。</td>
+            </tr>
+            <tr>
+              <td><strong>MLFS / Aplastic</strong></td>
+              <td><strong>MLFS</strong>：芽球 &lt;5%、無髓外病灶、ANC &lt;500 且 Plt &lt;50k、骨髓細胞密度 ≥10% (≥200 細胞)。細胞密度 &lt;10% 為 <strong>Aplastic marrow</strong>。</td>
+            </tr>
+            <tr>
+              <td><strong>Refractory / PD / Relapse</strong></td>
+              <td><strong>Refractory</strong>：誘導結束未達 CR。<strong>PD</strong>：循環或骨髓芽球絕對數增加 <strong>≥25%</strong> 或新髓外病灶。<strong>Relapse</strong>：CR 後血/骨髓再現芽球 (&gt;5%) 或髓外復發。</td>
+            </tr>
+            <tr>
+              <td><strong>CNS 與淋巴瘤樣髓外評估</strong></td>
+              <td><strong>CNS 緩解</strong>：CNS-2/3 轉為 CNS-1。<strong>CNS 復發</strong>：新出現 CNS-2/3（<strong>含 CNS 實質復發</strong>）或無其他解釋之神經徵象。<br><strong>淋巴瘤樣髓外</strong>：CT 病灶完全消退或殘留腫塊 <strong>PET 陰性</strong>即為 CR；PR 為 SPD 減少 &gt;50%（PET+）；PD 為 SPD 增加 &gt;25%（PET+）。</td>
+            </tr>
+            <tr>
+              <td><strong>療程後追蹤 (ALL-7)</strong></td>
+              <td>完成含維持治療後：<strong>第 1 年</strong>每 1–3 個月（PE、CBC/DC、LFTs 至正常）；<strong>第 2 年</strong>每 3–6 個月；<strong>第 3 年起</strong>每 6–12 個月。臨床需要時每 3–6 個月考慮骨髓檢查至少 5 年；Ph+ ALL 定期定量 <code>BCR::ABL1</code>；長期存活照護參考 COG LTFU 指引。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 10. SUPPORTIVE CARE & TOXICITY -->
+    <section class="card" id="supportive">
+      <div class="sec-header">
+        <h2>🩺 支持性照護、免疫治療毒性與 Asparaginase 管理</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-C 1–6</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="sup-gen">一般支持與 HD-MTX 救援</button>
+        <button class="tab-btn" data-tab="sup-imm">InO / Blinatumomab / CAR-T 毒性</button>
+        <button class="tab-btn" data-tab="sup-asp">Asparaginase 製劑、TDM 與毒性處置</button>
+      </div>
+
+      <div id="sup-gen" class="tab-panel active">
+        <div class="grid-2">
+          <div class="box">
+            <h4>🧪 HD-MTX 與 Glucarpidase 救援 (ALL-C 1)</h4>
+            <ul>
+              <li>投予高劑量 MTX 期間應<strong>暫停 <code>TMP/SMX</code></strong>（避免加重毒性），待清除後再恢復。</li>
+              <li>因腎功能受損致 MTX 延遲清除時，若符合任一條件<strong>強烈建議給 Glucarpidase</strong>：
+                <ul>
+                  <li>MTX 血中濃度高於 <code>MTXPK.org</code> 預期平均值 <strong>2 個標準差</strong>；或</li>
+                  <li><strong>36 小時 &gt;30 μM</strong>、<strong>42 小時 &gt;10 μM</strong>、或 <strong>48 小時 &gt;5 μM</strong>。</li>
+                </ul>
+              </li>
+              <li><strong>給藥時機</strong>：距 MTX 開始輸注 <strong>48–60 小時內</strong>最佳。<strong>Leucovorin</strong> 須於 Glucarpidase 前後至少間隔 <strong>2 小時</strong>，且於其後持續給予至少 2 天。</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h4>🛡️ 類固醇、輸血與其他照護</h4>
+            <ul>
+              <li><strong>類固醇副作用</strong>：高血糖須以胰島素嚴格控制以降低感染；精神症狀考慮抗精神病藥／減量；預防消化道潰瘍用 H2B 或 PPI，但<strong>務必注意 PPI 與 MTX 及部分 BCR::ABL1 TKI 之藥物交互作用！</strong>長期須監測維生素 D／鈣／MRI 防骨壞死 (AVN)，嚴重 AVN 考慮停用類固醇。</li>
+              <li><strong>輸血與止吐</strong>：血品一律<strong>減白且經放射線照射</strong>；避免常規使用類固醇作為止吐藥；骨髓抑制期給予 G-CSF；Vincristine 預防便秘；體重減輕 &gt;10% 啟動營養支持。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="sup-imm" class="tab-panel" style="display:none;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>藥物</th>
+                <th>降細胞門檻 (Cytoreduction)</th>
+                <th>核心毒性與 NCCN 處置重點 (ALL-C 2)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Inotuzumab Ozogamicin (InO)</strong></td>
+                <td>絕對芽球 <strong>≥10,000/μL</strong>（常用 HU 或類固醇 + Vincristine）</td>
+                <td>
+                  • 嚴密監測肝指數（尤其膽紅素）防 <strong>SOS / VOD</strong>（高風險：移植後、&gt;2 療程、雙烷化劑前處置）。<br>
+                  • <strong>橋接 Allo-HCT</strong>：<strong>強烈避免雙烷化劑前處置</strong>，且建議最後一次 InO 與移植前處置<strong>至少間隔 4 週</strong>。<br>
+                  • 可考慮 <strong>Ursodiol</strong> 預防 SOS；發生 SOS 考慮 <strong>Defibrotide</strong>。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Blinatumomab</strong></td>
+                <td>絕對芽球 <strong>≥15,000/μL</strong>（常用類固醇）</td>
+                <td>
+                  • 監測 <strong>CRS</strong>（發燒、低血壓、缺氧；務必排除合併感染並給經驗性抗生素）與<strong>神經毒性</strong>（意識混亂、失語、震顫、癲癇）。嚴重時暫停輸注＋類固醇／升壓劑／Tocilizumab。<br>
+                  • <strong>唐氏症 (Down syndrome)</strong> 接受 Blinatumomab 癲癇風險增加 → <strong>應考慮抗癲癇預防</strong> <span class="badge b-new">v1.2026</span>。
+                </td>
+              </tr>
+              <tr>
+                <td><strong>CAR-T</strong><br>(Tisa-cel / Brexu-cel / Obe-cel)</td>
+                <td>依中心橋接與清淋方案</td>
+                <td>
+                  • CRS 首選 <strong>Tocilizumab</strong>（可用 biosimilar）；Tocilizumab 難治 CRS 與 ICANS 首選<strong>類固醇</strong>。<br>
+                  • Tisa-cel 與 Brexu-cel 依 REMS 管理；<strong>Obe-cel 無 REMS 計畫</strong>。<br>
+                  • 輸注後第一個月考慮抗癲癇預防；注意重度嗜中性球低下、T 細胞耗竭與 B 細胞缺乏（G-CSF、抗微生物預防、IVIG）。
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="sup-asp" class="tab-panel" style="display:none;">
+        <div class="callout info">
+          <strong>三大製劑與 TDM 黃金規則 (ALL-C 3)：</strong>
+          1. <strong>Pegaspargase (PEG)</strong> 與 <strong>Calaspargase pegol-mknl (Cal-PEG，≤21 歲取代 PEG)</strong> 首選 IV，<strong>單次劑量上限為 1 瓶 (3,750 IU)</strong>。<br>
+          2. <strong>ERW-rywn</strong> 用於對 E. coli 來源過敏者之二線替代；新 IM 劑量：<strong>25 mg/m² 週一／三、50 mg/m² 週五 × 2 週</strong>。<br>
+          3. 無禁忌時應考慮<strong>抗凝血預防</strong>。使用抗過敏前置用藥時可能遮蔽靜默失活，<strong>強烈建議測血清活性 (SAA)</strong>：最低谷濃度 ≥0.1 IU/mL，理想 <strong>≥0.4 IU/mL</strong>（採血時間：<strong>PEG 第 14 天、Cal-PEG 第 21 天、ERW-rywn 第 48 小時</strong>）。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>毒性類別 (CTCAE v5.0)</th>
+                <th>處置與停／續藥原則 (ALL-C 3–5)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>過敏反應／休克</strong></td>
+                <td><strong>Grade 3–4</strong>：<strong>永久停用</strong>致敏製劑，改換 ERW-rywn。<br><strong>Grade 1–2</strong>（無支氣管痙攣/低血壓/水腫）：可加前置用藥（HC, H2B, 抗組織胺, acetaminophen）＋拉長輸注 ≥2 小時併 NS 續用，並務必測 SAA。</td>
+              </tr>
+              <tr>
+                <td><strong>胰臟炎 (Pancreatitis)</strong></td>
+                <td><strong>Grade 3–4</strong>：<strong>永久停用</strong>。<strong>Grade 2</strong>（僅酵素升高或影像異常）：暫停至正常後嚴密觀察下續用。</td>
+              </tr>
+              <tr>
+                <td><strong>非 CNS 出血／血栓</strong></td>
+                <td><strong>出血 ≥G2</strong>：暫停至 G1 後續用（無症狀檢驗異常不停藥）。<br><strong>血栓 ≥G2</strong>：暫停並抗凝治療，症狀緩解且抗凝穩定後可考慮續用（用 heparin 時查 AT-III）。</td>
+              </tr>
+              <tr>
+                <td><strong>顱內出血／腦血栓中風</strong></td>
+                <td>停用並做 <strong>MRA/MRV</strong> 排除靜脈竇血栓。<strong>Grade 4 永久停用</strong>；Grade ≤3 若完全緩解，審慎評估後可考慮減量／拉長間隔續用。</td>
+              </tr>
+              <tr>
+                <td><strong>低纖維蛋白原血症</strong></td>
+                <td><strong>⚠️ 無出血時預防性補充 fibrinogen 反而增加血栓風險！</strong>僅於接受全劑量抗凝治療時建議預防性補充。</td>
+              </tr>
+              <tr>
+                <td><strong>高血糖／高三酸甘油酯</strong></td>
+                <td>高血糖 ≥G3：暫停 Asparaginase 與類固醇至胰島素調控穩定後續用。高三酸甘油酯 G4：暫停至正常後續用。</td>
+              </tr>
+              <tr>
+                <td><strong>肝毒性 (Bili / AST / ALT)</strong></td>
+                <td><strong>Direct bilirubin</strong>：≤3.0 續用；3.1–5.0 暫停至 &lt;2.0 續用；&gt;5.0 停用或暫停至 &lt;2.0 減量嚴密監測。<br><strong>AST/ALT</strong>：G3 暫停至 G1 續用；G4 暫停至 G1，若 ≤1 週恢復可續用，否則停用或極嚴密監測。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FAMILIAL, WHO 5TH & ABBREVIATIONS -->
+    <section class="card" id="familial-who">
+      <div class="sec-header">
+        <h2>🌳 家族性遺傳易感 (ALL-A)、WHO 5th 分類直連與縮寫</h2>
+        <div class="sec-tags">
+          <span class="code-tag">ALL-A</span>
+          <span class="code-tag">WHO-HAEM5</span>
+          <span class="code-tag">ABBR</span>
+        </div>
+      </div>
+
+      <h3>1. 家族性 ALL 遺傳易感症候群 (ALL-A)</h3>
+      <div class="callout warn">
+        <strong>異體移植前關鍵提醒：</strong>高達 4% 兒童 ALL 帶有生殖系癌症易感基因變異。家族性 ALL 會直接影響 <strong>異體 HCT 捐贈者選擇（避免選到帶因親屬！）與前處置方案</strong>，因此移植前應迅速完成遺傳諮詢與非造血組織之生殖系檢測。
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>症候群 (OMIM)</th>
+              <th>致病基因</th>
+              <th>遺傳模式</th>
+              <th>典型惡性腫瘤</th>
+              <th>其他造血／臨床表現</th>
+              <th>建議檢測</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Familial platelet disorder (601399)</td>
+              <td><code>RUNX1</code></td>
+              <td>AD</td>
+              <td>MDS, AML, <strong>T-ALL</strong></td>
+              <td>血小板低下、血小板功能異常</td>
+              <td>Exon sequencing + fusion</td>
+            </tr>
+            <tr>
+              <td>Thrombocytopenia 5 (616216)</td>
+              <td><code>ETV6</code></td>
+              <td>AD</td>
+              <td>MDS, AML, CMML, <strong>B-ALL</strong>, MM</td>
+              <td>血小板低下、血小板功能異常</td>
+              <td>Exon sequencing + fusion</td>
+            </tr>
+            <tr>
+              <td>PAX5-associated predisposition (615545)</td>
+              <td><code>PAX5</code></td>
+              <td>AD</td>
+              <td><strong>B-ALL</strong></td>
+              <td>—</td>
+              <td>Exon sequencing + fusion</td>
+            </tr>
+            <tr>
+              <td>IKZF1-associated predisposition (613067)</td>
+              <td><code>IKZF1</code></td>
+              <td>AD</td>
+              <td><strong>B-ALL</strong>, <strong>T-ALL</strong></td>
+              <td>免疫不全 (Immunodeficiency)</td>
+              <td>Exon sequencing</td>
+            </tr>
+            <tr>
+              <td>Li-Fraumeni syndrome (151623)</td>
+              <td><code>TP53</code></td>
+              <td>AD</td>
+              <td>MDS, AML, <strong>Low-hypodiploid ALL</strong></td>
+              <td>腎上腺皮質癌、骨肉瘤、腦瘤、乳癌、肺癌、肉瘤、治療相關腫瘤</td>
+              <td>Exon sequencing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. WHO 第五版分類網頁 (WHO-HAEM5) 對應直連</h3>
+      <div class="who-grid">
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener">
+          <div class="wc-title">🌳 Ch.4 前驅 B 細胞腫瘤 (B-ALL / B-LBL) ↗</div>
+          <div class="wc-sub">WHO-HAEM5 Precursor B-cell neoplasms 總覽與診斷樹</div>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-ball-gen" target="_blank" rel="noopener">
+          <div class="wc-title">🧬 具定義性基因異常之 B-ALL (12 亞型) ↗</div>
+          <div class="wc-sub">含新增 ETV6::RUNX1-like、TCF3::HLF 及 DUX4/MEF2D/ZNF384/PAX5alt</div>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch5-pre" target="_blank" rel="noopener">
+          <div class="wc-title">🌳 Ch.5 前驅 T 細胞腫瘤 (T-ALL / T-LBL) ↗</div>
+          <div class="wc-sub">T-ALL/T-LBL NOS 與已刪除之 NK-lymphoblastic 說明</div>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch5-etp" target="_blank" rel="noopener">
+          <div class="wc-title">🛡️ ETP-ALL 早期 T 前驅白血病 ↗</div>
+          <div class="wc-sub">Essential 免疫表型門檻（CD1a−/CD8−/CD5弱 + 幹細胞/骨髓標記）</div>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch2-alal" target="_blank" rel="noopener">
+          <div class="wc-title">🔀 Ch.2 混合／不明系急性白血病 (ALAL / MPAL) ↗</div>
+          <div class="wc-sub">基因定義（BCR::ABL1/KMT2A/ZNF384/BCL11B）與免疫表型定義</div>
+        </a>
+        <a class="who-card" href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch7" target="_blank" rel="noopener">
+          <div class="wc-title">🧬 Ch.7 遺傳腫瘤易感症候群 ↗</div>
+          <div class="wc-sub">遺傳性造血惡性腫瘤易感基因與相關症候群</div>
+        </a>
+      </div>
+
+      <h3>3. 常用縮寫速查 (ABBR-1 / ABBR-2)</h3>
+      <div class="grid-3" style="font-size:13px;">
+        <div class="box">
+          <strong>AYA</strong>：Adolescent and Young Adult (15–39歲)<br>
+          <strong>BP-CML</strong>：Blast phase CML<br>
+          <strong>Cal-PEG</strong>：Calaspargase pegol-mknl<br>
+          <strong>CRh / CRi</strong>：CR with partial / incomplete hematologic recovery<br>
+          <strong>CRS</strong>：Cytokine release syndrome
+        </div>
+        <div class="box">
+          <strong>DLI</strong>：Donor lymphocyte infusion<br>
+          <strong>ERW-rywn</strong>：Recombinant Erwinia asparaginase<br>
+          <strong>ETP</strong>：Early T-cell precursor<br>
+          <strong>iAMP21</strong>：Intrachromosomal amplification of chr 21<br>
+          <strong>ICANS</strong>：Immune effector cell-associated neurotoxicity syndrome
+        </div>
+        <div class="box">
+          <strong>MGPT</strong>：Multigene panel testing<br>
+          <strong>MLFS</strong>：Morphologic leukemia-free state<br>
+          <strong>MPAL</strong>：Mixed phenotype acute leukemia<br>
+          <strong>SAA</strong>：Serum asparaginase activity<br>
+          <strong>SOS / VOD</strong>：Sinusoidal obstruction syndrome / veno-occlusive disease
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      整理來源：NCCN Clinical Practice Guidelines in Oncology — Acute Lymphoblastic Leukemia (Version 3.2026, September 17, 2026)。<br>
+      本頁面僅供血液腫瘤臨床學習與快速查閱參考，實際醫療決策請依據完整原始指引與病人個別狀況由專科醫師判斷。<br>
+      <a href="https://lichiahans.github.io/hematology-portal/" style="color:var(--primary);font-weight:600;text-decoration:none;">🏠 返回血液科臨床資源入口網</a>
+      &nbsp;·&nbsp;
+      <a href="https://lichiahans.github.io/who5-hematolymphoid-guide/#ch4-pre" target="_blank" rel="noopener" style="color:var(--primary);font-weight:600;text-decoration:none;">🌳 前往 WHO 5th 分類網頁 (Ch.4/Ch.5)</a>
+    </div>
+  </main>
+
+  <button id="topBtn" title="回到頂端">↑ 頂端</button>
+
+  <script>
+    // Theme toggle (Light / Dark)
+    const themeBtn = document.getElementById('themeBtn');
+    const htmlEl = document.documentElement;
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        htmlEl.setAttribute('data-theme', 'dark');
+        themeBtn.textContent = '☀️ 淺色';
+      } else {
+        htmlEl.removeAttribute('data-theme');
+        themeBtn.textContent = '🌙 深色';
+      }
+      try { localStorage.setItem('all-guide-theme', theme); } catch (_) {}
+    }
+    const savedTheme = (() => { try { return localStorage.getItem('all-guide-theme'); } catch (_) { return null; } })();
+    if (savedTheme) setTheme(savedTheme);
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+    themeBtn.addEventListener('click', () => setTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+    // Mobile sidebar
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    menuBtn.addEventListener('click', () => sidebar.classList.toggle('open'));
+    document.querySelectorAll('.nav-link').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    // Tabs
+    document.querySelectorAll('.tabs').forEach(tabBar => {
+      const btns = tabBar.querySelectorAll('.tab-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.tab;
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          btns.forEach(b => {
+            const p = document.getElementById(b.dataset.tab);
+            if (p) {
+              const isAct = b.dataset.tab === targetId;
+              p.classList.toggle('active', isAct);
+              p.style.display = isAct ? 'block' : 'none';
+            }
+          });
+        });
+      });
+    });
+
+    // Interactive Tool 1: Risk Stratification & CR1 Allo-HCT (ALL-2 & ALL-G)
+    const rkSubtype = document.getElementById('rkSubtype');
+    const rkGenetics = document.getElementById('rkGenetics');
+    const rkMrd = document.getElementById('rkMrd');
+    const riskOutput = document.getElementById('riskOutput');
+
+    function updateRiskTool() {
+      const sub = rkSubtype.value;
+      const gen = rkGenetics.value;
+      const mrd = rkMrd.value;
+
+      if (sub === 'ph-pos') {
+        if (mrd === 'pos') {
+          riskOutput.className = 'callout danger';
+          riskOutput.innerHTML = `<strong>🔴 Ph+ B-ALL（鞏固後 MRD+）→ 建議考慮異體 HCT + 移植後 TKI 維持 ≥2 年</strong><br>
+            • <strong>必做</strong>：進行 <code>ABL1</code> 激酶區突變檢測（並以 NGS MRD 或 flow sorting 排除骨髓系 BCR::ABL1 殘留）。<br>
+            • 若未曾使用 Blinatumomab，優先以 <strong>Blinatumomab + 廣效 TKI</strong> 清除 MRD 後再橋接異體 HCT。`;
+        } else {
+          riskOutput.className = gen === 'ph-poor' ? 'callout warn' : 'callout ok';
+          riskOutput.innerHTML = `<strong>${gen === 'ph-poor' ? '🟡 Ph+ B-ALL 併 IKZF1 plus／先前 CML（高風險，但鞏固後 MRD−）' : '🟢 Ph+ B-ALL 標準風險（鞏固後 MRD−）'}</strong><br>
+            • <strong>ALL-G 原則</strong>：鞏固後達 MRD 陰性者，<strong>CR1 不常規建議異體 HCT</strong>；可選擇 <strong>TKI 維持治療</strong>（或依個別高風險如先前 BP-CML 討論移植）。<br>
+            • 若進行異體 HCT，移植後應儘早接續 TKI 維持至少 2 年；≤21 歲且 MRD− 者移植未必優於化療＋TKI。`;
+        }
+      } else if (sub === 't-all') {
+        if (gen === 't-hr') {
+          riskOutput.className = 'callout danger';
+          riskOutput.innerHTML = `<strong>🔴 高風險 T-ALL（ETP 表型 / RAS-PTEN 突變 / NOTCH1-FBXW7 野生型）</strong><br>
+            • <strong>ALL-G 原則</strong>：<strong>不論 MRD 反應為何，皆強烈建議於 CR1 進行異體 HCT！</strong><br>
+            • 誘導／鞏固階段建議及早完成 HLA 配對與移植轉診；非 ETP 高風險者可受惠於鞏固期加入 Nelarabine。`;
+        } else if (mrd === 'pos') {
+          riskOutput.className = 'callout danger';
+          riskOutput.innerHTML = `<strong>🔴 非 ETP T-ALL（鞏固後持續或復發 MRD+）</strong><br>
+            • <strong>ALL-G 原則</strong>：應考慮 <strong>異體 HCT</strong>（並視情況以 Nelarabine 或臨床試驗先清除 MRD）。`;
+        } else {
+          riskOutput.className = 'callout ok';
+          riskOutput.innerHTML = `<strong>🟢 非 ETP 標準風險 T-ALL（鞏固後 MRD−）</strong><br>
+            • <strong>處置建議</strong>：可續行 <strong>POMP 維持治療</strong>（± Nelarabine 依方案），不需常規 CR1 移植；≤30 歲高 CNS 復發風險者鞏固期建議納入 Nelarabine。`;
+        }
+      } else {
+        // Ph- B-ALL
+        if (mrd === 'pos') {
+          riskOutput.className = 'callout danger';
+          riskOutput.innerHTML = `<strong>🔴 Ph− B-ALL（免疫鞏固後仍持續 MRD+）</strong><br>
+            • <strong>ALL-G 原則</strong>：<strong>不論基因型為何，皆為異體 HCT 適應症！</strong><br>
+            • 建議優先以 Blinatumomab（或 R/R 方案如 InO / CAR-T）力求 MRD 轉陰後橋接移植。`;
+        } else if (gen === 'poor') {
+          riskOutput.className = 'callout danger';
+          riskOutput.innerHTML = `<strong>🔴 高風險 Ph− B-ALL（即使 MRD−）→ 強烈建議 CR1 異體 HCT</strong><br>
+            • 依 ALL-G 原則，具高風險突變者（如 KMT2Ar、TP53、低二倍體、iAMP21、複雜核型、Ph-like JAK-STAT 等）應強烈考慮於 CR1 進行異體 HCT。<br>
+            • <em>註：低二倍體者務必評估 <code>TP53</code> 生殖系檢測（Li-Fraumeni 症候群）。</em>`;
+        } else if (gen === 'phlike-abl' || gen === 'igh-other') {
+          riskOutput.className = 'callout warn';
+          riskOutput.innerHTML = `<strong>🟡 特殊基因型 Ph− B-ALL（持續 MRD−）→ 依 MRD 導向決策</strong><br>
+            • <strong>ALL-G 原則</strong>：Ph-like 併 <strong>ABL-class 突變</strong>、單純 <strong><code>IKZF1</code> 變異</strong>、以及非 <code>IGH::CRLF2</code> 之 <code>IGH</code> 重排，若達<strong>持續 MRD 陰性緩解</strong>，可能不需 CR1 異體 HCT（建議納入 Blinatumomab 鞏固＋POMP 維持並密切監測 MRD）。`;
+        } else {
+          riskOutput.className = 'callout ok';
+          riskOutput.innerHTML = `<strong>🟢 標準風險 Ph− B-ALL（鞏固後 MRD−）</strong><br>
+            • <strong>處置建議</strong>：依 ECOG 1910 納入 <strong>Blinatumomab + 多藥鞏固</strong>後進入 <strong>POMP 維持治療</strong>，不需常規 CR1 移植（若無法取得免疫鞏固，成人亦可討論 Allo-HCT）。`;
+        }
+      }
+    }
+    [rkSubtype, rkGenetics, rkMrd].forEach(el => el.addEventListener('change', updateRiskTool));
+    updateRiskTool();
+
+    // Interactive Tool 2: BCR::ABL1 Mutation Filter
+    const mutBtns = document.querySelectorAll('.mut-pill');
+    const tkiRows = document.querySelectorAll('#tkiTable tbody tr');
+    mutBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mutBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mut = btn.dataset.mut;
+        tkiRows.forEach(row => {
+          row.classList.remove('row-resist', 'row-sens');
+          if (mut === 'ALL') return;
+          const resists = row.dataset.resist ? row.dataset.resist.split(',') : [];
+          if (resists.includes(mut)) row.classList.add('row-resist');
+          else row.classList.add('row-sens');
+        });
+      });
+    });
+
+    // Interactive Tool 3: Steinherz-Bleyer Traumatic LP Calculator
+    function updateLpCalc() {
+      const cw = parseFloat(document.getElementById('csfWbc').value) || 0;
+      const cr = parseFloat(document.getElementById('csfRbc').value) || 1;
+      const bw = parseFloat(document.getElementById('bldWbc').value) || 1;
+      const br = parseFloat(document.getElementById('bldRbc').value) || 1;
+      const out = document.getElementById('lpResult');
+
+      if (cw < 5) {
+        out.className = 'callout warn';
+        out.innerHTML = `<strong>🟡 CSF WBC &lt;5/μL</strong>：若有芽球即屬 <strong>CNS-2</strong>（不需套用 Steinherz-Bleyer 公式）；若無芽球則為 <strong>CNS-1</strong>。`;
+        return;
+      }
+      const csfRatio = cw / cr;
+      const bldRatio = bw / br;
+      const fold = csfRatio / bldRatio;
+      if (fold >= 2) {
+        out.className = 'callout danger';
+        out.innerHTML = `<strong>🔴 判定結果：CNS-3（真性 CNS 侵犯）</strong><br>
+          CSF WBC/RBC 比值為周邊血之 <strong>${fold.toFixed(2)} 倍（≥2.0 倍）</strong> → 歸類為 CNS-3，須啟動 CNS 白血病治療（強化 IT ± 全腦放療 18 Gy 視清除狀況）。`;
+      } else {
+        out.className = 'callout ok';
+        out.innerHTML = `<strong>🟢 判定結果：CNS-2（傾向創傷性污染）</strong><br>
+          CSF WBC/RBC 比值為周邊血之 <strong>${fold.toFixed(2)} 倍（&lt;2.0 倍）</strong> → 歸類為 CNS-2。`;
+      }
+    }
+    ['csfWbc','csfRbc','bldWbc','bldRbc'].forEach(id => document.getElementById(id).addEventListener('input', updateLpCalc));
+    updateLpCalc();
+
+    // Active Nav Highlight & Back to Top
+    const sections = document.querySelectorAll('section.card');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const topBtn = document.getElementById('topBtn');
+    window.addEventListener('scroll', () => {
+      topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+      let current = '';
+      sections.forEach(sec => {
+        if (window.scrollY >= sec.offsetTop - 110) current = sec.id;
+      });
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+      });
+    });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Instant Full-Text Search & Highlight
+    const searchInput = document.getElementById('searchInput');
+    const searchClear = document.getElementById('searchClear');
+    const searchCount = document.getElementById('searchCount');
+    const contentRoot = document.getElementById('contentRoot');
+
+    function clearHighlights() {
+      contentRoot.querySelectorAll('mark.hl').forEach(m => {
+        const parent = m.parentNode;
+        parent.replaceChild(document.createTextNode(m.textContent), m);
+        parent.normalize();
+      });
+    }
+
+    function performSearch() {
+      const q = searchInput.value.trim();
+      clearHighlights();
+      searchClear.style.display = q ? 'block' : 'none';
+      if (!q) {
+        sections.forEach(s => s.style.display = '');
+        searchCount.textContent = '';
+        return;
+      }
+      const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+      let totalMatches = 0;
+      let firstMark = null;
+
+      sections.forEach(sec => {
+        sec.querySelectorAll('.tab-panel').forEach(p => { p.classList.add('active'); p.style.display = 'block'; });
+        let secMatches = 0;
+        const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+          acceptNode: node => {
+            if (!node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            const tag = node.parentNode.tagName;
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'OPTION') return NodeFilter.FILTER_REJECT;
+            return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          }
+        });
+        const nodes = [];
+        let n;
+        while ((n = walker.nextNode())) nodes.push(n);
+        nodes.forEach(textNode => {
+          const frag = document.createDocumentFragment();
+          let lastIdx = 0;
+          const str = textNode.nodeValue;
+          regex.lastIndex = 0;
+          let m;
+          while ((m = regex.exec(str)) !== null) {
+            if (m.index > lastIdx) frag.appendChild(document.createTextNode(str.slice(lastIdx, m.index)));
+            const mark = document.createElement('mark');
+            mark.className = 'hl';
+            mark.textContent = m[0];
+            frag.appendChild(mark);
+            if (!firstMark) firstMark = mark;
+            secMatches++;
+            totalMatches++;
+            lastIdx = m.index + m[0].length;
+          }
+          if (lastIdx < str.length) frag.appendChild(document.createTextNode(str.slice(lastIdx)));
+          textNode.parentNode.replaceChild(frag, textNode);
+        });
+        sec.style.display = secMatches > 0 ? '' : 'none';
+      });
+
+      searchCount.textContent = totalMatches > 0 ? `${totalMatches} 筆符合` : '無符合結果';
+      if (firstMark) firstMark.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    let debounce;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(debounce);
+      debounce = setTimeout(performSearch, 200);
+    });
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      performSearch();
+      searchInput.focus();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+  </script>
+</body>
+</html>
