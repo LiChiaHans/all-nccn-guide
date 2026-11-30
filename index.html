@@ -683,6 +683,131 @@
       border-top: 1px solid var(--border);
     }
 
+    /* NCCN Original Table Screenshots & Lightbox */
+    .nccn-details {
+      margin: 16px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .nccn-details summary {
+      cursor: pointer;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+      list-style: none;
+    }
+    .nccn-details summary::-webkit-details-marker { display: none; }
+    .nccn-details summary:hover { background: var(--primary-light); }
+    .nccn-hint {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .nccn-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .nccn-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 0;
+    }
+    .nccn-cap {
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .nccn-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+      transition: opacity .15s;
+    }
+    .nccn-img:hover { opacity: 0.94; }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 15, 28, 0.9);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      width: 100%;
+      max-width: 1280px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .lb-title { font-size: 14px; font-weight: 600; }
+    .lb-actions { display: flex; gap: 8px; }
+    .lb-btn {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .lb-btn:hover { background: rgba(255,255,255,0.26); }
+    .lb-stage {
+      width: 100%;
+      max-width: 1400px;
+      max-height: calc(100vh - 82px);
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      border-radius: 8px;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 86px);
+      width: auto;
+      height: auto;
+      background: #ffffff;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .lb-stage img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 1550px;
+      cursor: zoom-out;
+    }
+
     @media (max-width: 1024px) {
       .who-top-link { display: none; }
     }
@@ -1147,6 +1272,35 @@
           </tbody>
         </table>
       </div>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📄 NCCN 原表格截圖 — Ph+ B-ALL 治療處方與突變選藥 (ALL-D 2, 5–8 · 共 5 張)</span>
+          <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大檢視</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (5 of 29) — Ph-Positive B-ALL Frontline Induction Regimens</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-05-phpos-ind-regimens.png" alt="NCCN ALL-D 5 of 29 Ph-Positive B-ALL Frontline Induction Regimens" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (6 of 29) — Ph-Positive B-ALL Frontline Induction Components</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-06-phpos-ind-components.png" alt="NCCN ALL-D 6 of 29 Ph-Positive B-ALL Frontline Induction Components" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (7 of 29) — Ph-Positive B-ALL Frontline Consolidation Regimens &amp; Components</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-07-phpos-consolidation.png" alt="NCCN ALL-D 7 of 29 Ph-Positive B-ALL Frontline Consolidation" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (8 of 29) — Ph-Positive B-ALL Maintenance Therapy</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-08-phpos-maintenance.png" alt="NCCN ALL-D 8 of 29 Ph-Positive B-ALL Maintenance Therapy" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (2 of 29) — Treatment Options Based on BCR::ABL1 Mutation Profile</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-02-mutations.png" alt="NCCN ALL-D 2 of 29 BCR::ABL1 Mutation Profile" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 5. Ph- B-ALL -->
@@ -1229,6 +1383,26 @@
             </tbody>
           </table>
         </div>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — Ph− B-ALL AYA 與 &lt;65 歲一線誘導／鞏固 (ALL-D 10, 11, 13 · 共 3 張)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (10 of 29) — Ph-Negative B-ALL Frontline Induction Regimens</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-10-phneg-ind-regimens.png" alt="NCCN ALL-D 10 of 29 Ph-Negative B-ALL Frontline Induction Regimens" loading="lazy" />
+            </figure>
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (11 of 29) — Ph-Negative B-ALL Frontline Induction Components (AYA &amp; &lt;65y)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-11-phneg-ind-comp-aya.png" alt="NCCN ALL-D 11 of 29 Ph-Negative B-ALL Induction Components AYA" loading="lazy" />
+            </figure>
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (13 of 29) — Ph-Negative B-ALL Frontline Consolidation (AYA &amp; &lt;65y)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-13-phneg-cons-aya.png" alt="NCCN ALL-D 13 of 29 Ph-Negative B-ALL Consolidation AYA" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div id="phn-old" class="tab-panel">
@@ -1283,6 +1457,22 @@
             </tbody>
           </table>
         </div>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — Ph− B-ALL ≥65 歲／共病誘導與鞏固 (ALL-D 12, 14 · 共 2 張)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (12 of 29) — Ph-Negative B-ALL Induction Components (≥65y / Comorbidities)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-12-phneg-ind-comp-older.png" alt="NCCN ALL-D 12 of 29 Ph-Negative B-ALL Induction Older Adults" loading="lazy" />
+            </figure>
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (14 of 29) — Ph-Negative B-ALL Consolidation (≥65y / Comorbidities)</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-14-phneg-cons-older.png" alt="NCCN ALL-D 14 of 29 Ph-Negative B-ALL Consolidation Older Adults" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div id="phn-maint" class="tab-panel">
@@ -1301,6 +1491,18 @@
             </ul>
           </li>
         </ul>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — Ph− B-ALL 維持治療 (ALL-D 15)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (15 of 29) — Ph-Negative B-ALL Maintenance Therapy</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-15-phneg-maintenance.png" alt="NCCN ALL-D 15 of 29 Ph-Negative B-ALL Maintenance Therapy" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1387,6 +1589,39 @@
           </tbody>
         </table>
       </div>
+
+      <details class="nccn-details" open>
+        <summary>
+          <span>📄 NCCN 原表格截圖 — T-ALL 一線誘導、鞏固與維持處方 (ALL-D 17–22 · 共 6 張)</span>
+          <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大檢視</span>
+        </summary>
+        <div class="nccn-gallery">
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (17 of 29) — T-ALL Frontline Induction Regimens</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-17-tall-ind-regimens.png" alt="NCCN ALL-D 17 of 29 T-ALL Frontline Induction Regimens" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (18 of 29) — T-ALL Frontline Induction Components (AYA &amp; &lt;65y)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-18-tall-ind-comp-aya.png" alt="NCCN ALL-D 18 of 29 T-ALL Induction Components AYA" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (19 of 29) — T-ALL Frontline Induction Components (≥65y / Comorbidities)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-19-tall-ind-comp-older.png" alt="NCCN ALL-D 19 of 29 T-ALL Induction Components Older Adults" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (20 of 29) — T-ALL Frontline Consolidation Components (AYA &amp; &lt;65y)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-20-tall-cons-aya.png" alt="NCCN ALL-D 20 of 29 T-ALL Consolidation Components AYA" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (21 of 29) — T-ALL Frontline Consolidation Components (≥65y / Comorbidities)</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-21-tall-cons-older.png" alt="NCCN ALL-D 21 of 29 T-ALL Consolidation Components Older Adults" loading="lazy" />
+          </figure>
+          <figure class="nccn-card">
+            <figcaption class="nccn-cap"><span>ALL-D (22 of 29) — T-ALL Maintenance Components</span><span>🔍 點擊放大</span></figcaption>
+            <img class="nccn-img" src="assets/nccn/all-d-22-tall-maintenance.png" alt="NCCN ALL-D 22 of 29 T-ALL Maintenance Components" loading="lazy" />
+          </figure>
+        </div>
+      </details>
     </section>
 
     <!-- 7. RELAPSED / REFRACTORY -->
@@ -1427,6 +1662,18 @@
           </li>
           <li><strong>對 TKI 難治者</strong>：可採用 R/R Ph− B-ALL 方案 (ALL-D 26)。</li>
         </ul>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — 復發／難治型 Ph+ B-ALL 處方 (ALL-D 24)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (24 of 29) — Regimens for Relapsed or Refractory Ph-Positive B-ALL</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-24-rr-phpos.png" alt="NCCN ALL-D 24 of 29 R/R Ph-Positive B-ALL" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div id="rr-phneg" class="tab-panel">
@@ -1454,6 +1701,18 @@
             </ul>
           </div>
         </div>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — 復發／難治型 Ph− B-ALL 處方 (ALL-D 26)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (26 of 29) — Regimens for Relapsed or Refractory Ph-Negative B-ALL</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-26-rr-phneg.png" alt="NCCN ALL-D 26 of 29 R/R Ph-Negative B-ALL" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
 
       <div id="rr-tall" class="tab-panel">
@@ -1467,6 +1726,18 @@
           <li>高劑量 Cytarabine (HiDAC)、Mitoxantrone + Etoposide + Cytarabine。</li>
           <li><strong>可沿用 R/R Ph− B-ALL 化療方案</strong>：Augmented hyperCVAD、Clofarabine ± Cy/Etoposide、MOpAD、FLAG-IDA、FLAM、高劑量 Ara-C、烷化劑組合。</li>
         </ul>
+        <details class="nccn-details" open>
+          <summary>
+            <span>📄 NCCN 原表格截圖 — 復發／難治型 T-ALL 處方 (ALL-D 28)</span>
+            <span class="nccn-hint">點擊收合／展開 · 點擊圖片可放大</span>
+          </summary>
+          <div class="nccn-gallery">
+            <figure class="nccn-card">
+              <figcaption class="nccn-cap"><span>ALL-D (28 of 29) — Regimens for Relapsed or Refractory T-ALL</span><span>🔍 點擊放大</span></figcaption>
+              <img class="nccn-img" src="assets/nccn/all-d-28-rr-tall.png" alt="NCCN ALL-D 28 of 29 R/R T-ALL" loading="lazy" />
+            </figure>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -1890,6 +2161,20 @@
 
   <button id="topBtn" title="回到頂端">↑ 頂端</button>
 
+  <!-- NCCN Original Table Lightbox Modal -->
+  <div id="nccnLightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="NCCN 原表放大檢視">
+    <div class="lb-bar">
+      <div id="lbTitle" class="lb-title"></div>
+      <div class="lb-actions">
+        <button id="lbZoomBtn" class="lb-btn" type="button">🔍 100% 原尺寸</button>
+        <button id="lbCloseBtn" class="lb-btn" type="button">✕ 關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+    </div>
+  </div>
+
   <script>
     // Theme toggle (Light / Dark)
     const themeBtn = document.getElementById('themeBtn');
@@ -2145,6 +2430,43 @@
         e.preventDefault();
         searchInput.focus();
       }
+    });
+
+    // NCCN Table Image Lightbox
+    const lb = document.getElementById('nccnLightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbTitle = document.getElementById('lbTitle');
+    const lbZoomBtn = document.getElementById('lbZoomBtn');
+    const lbCloseBtn = document.getElementById('lbCloseBtn');
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      lbImg.classList.remove('zoomed');
+      lbZoomBtn.textContent = '🔍 100% 原尺寸';
+      document.body.style.overflow = '';
+    }
+    function toggleZoom() {
+      const z = lbImg.classList.toggle('zoomed');
+      lbZoomBtn.textContent = z ? '↩️ 符合視窗' : '🔍 100% 原尺寸';
+    }
+    document.querySelectorAll('.nccn-img').forEach(img => {
+      img.addEventListener('click', () => {
+        const cap = img.closest('figure')?.querySelector('.nccn-cap span')?.textContent || img.alt;
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lbTitle.textContent = cap;
+        lbImg.classList.remove('zoomed');
+        lbZoomBtn.textContent = '🔍 100% 原尺寸';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    lbImg.addEventListener('click', toggleZoom);
+    lbZoomBtn.addEventListener('click', toggleZoom);
+    lbCloseBtn.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lb.classList.contains('open')) closeLightbox();
     });
   </script>
 </body>
